@@ -592,6 +592,8 @@ h2:hover > .heading-anchor, .heading-anchor:focus-visible, .heading-anchor.copie
 @media (hover: none) { .heading-anchor { opacity: .65; } }
 
 @media (max-width: 960px) {
+  :root:not(.enhanced) { scroll-padding-top: 0; }
+  :root:not(.enhanced) .site-navigation { position: static; }
   .site-header { padding-inline: 1.25rem; gap: 12px; flex-wrap: wrap; }
   .enhanced .site-header { flex-wrap: nowrap; gap: 8px; }
   .menu-toggle { order: 2; }
