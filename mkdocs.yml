@@ -1,0 +1,101 @@
+site_name: floci-gws
+site_description: Google Workspace emulator for local development and integration testing
+site_url: !ENV [FLOCI_GWS_DOCS_URL, "http://127.0.0.1:18743/docs/"]
+repo_url: https://github.com/misfitdev/floci-gws
+repo_name: misfitdev/floci-gws
+edit_uri: ""
+docs_dir: site/docs-preview/docs
+site_dir: .site-build/docs
+
+# Theme and Floci branding follow floci-io/floci-gcp's MkDocs configuration.
+theme:
+  name: material
+  logo: assets/floci-gws.svg
+  favicon: assets/floci-gws.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.instant
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+
+extra_css:
+  - assets/extra.css
+  - assets/affiliation.css
+
+extra_javascript:
+  - assets/affiliation.js
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.inlinehilite
+  - tables
+  - attr_list
+  - toc:
+      permalink: true
+
+hooks:
+  - site/docs-preview/repository_guides.py
+
+validation:
+  links:
+    anchors: warn
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Quick Start: getting-started/quick-start.md
+    - Releases: reference/release.md
+    - Workspace and Google Cloud: getting-started/workspace-and-gcp.md
+  - Configuration:
+    - Authentication Modes: configuration/authentication.md
+    - Application Sign-in (OIDC): reference/oidc-support.md
+    - Domain-wide Delegation: reference/dwd-support.md
+    - Storage Modes: reference/persistence.md
+    - Container Security: reference/container-security.md
+  - Capabilities:
+    - Overview: capabilities/index.md
+    - Directory: reference/directory-support.md
+    - Groups Settings: reference/group-settings-support.md
+    - Admin Reports and Directory Watches: reference/reports-support.md
+    - Data Transfer: reference/data-transfer-support.md
+    - Cloud Identity: reference/cloud-identity-support.md
+    - Sheets: reference/sheets-support.md
+    - Coverage and Evidence: reference/coverage.md
+  - Contributing:
+    - Overview: contributing.md
+    - Continuous Integration: reference/ci.md
+    - Implementation Plan: reference/plan.md
+    - Verification:
+      - Compatibility Audit: reference/api-parity-audit.md
+      - Method Evidence Records: reference/evidence.md
+      - Standalone Verification: reference/standalone-verification.md
+      - Joint Verification: reference/joint-verification.md
+      - Manual Workflow: reference/e2e-manual.md
+      - Groups Settings Validation: reference/group-settings-validation.md
+      - Groups Settings Field Evidence: reference/group-settings-field-matrix.md

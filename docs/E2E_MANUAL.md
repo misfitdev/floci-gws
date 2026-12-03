@@ -9,7 +9,7 @@ This guide performs the same operations with curl. Tools: Docker Compose, curl, 
 From the repository root. If a default port is occupied, set `FLOCI_GWS_MANUAL_PORT` or `FLOCI_GCP_MANUAL_PORT` to a free port first:
 
 ```sh
-dc() { docker compose -p fgws-manual -f compose.joint.yaml -f compose.e2e.manual.yaml "$@"; }
+dc() { docker compose -p fgws-manual -f docker/compose.joint.yaml -f docker/compose.e2e.manual.yaml "$@"; }
 dc up -d --build --wait --wait-timeout 90 floci-gws floci-gcp
 export E2E_GWS=http://127.0.0.1:${FLOCI_GWS_MANUAL_PORT:-4590}
 export E2E_GCP=http://127.0.0.1:${FLOCI_GCP_MANUAL_PORT:-4588}

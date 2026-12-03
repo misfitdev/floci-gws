@@ -41,7 +41,7 @@ def main():
             "FLOCI_GWS_OIDC_CLIENTS": "",
         }
         compose = ["docker", "compose", "-p", project,
-                   "-f", "compose.yaml", "-f", "compose.persistence.yaml", "-f", str(override)]
+                   "-f", "docker-compose.yml", "-f", "docker/compose.persistence.yaml", "-f", str(override)]
 
         def run(*args, timeout=120):
             subprocess.run(compose + list(args), cwd=ROOT, env=env, check=True, timeout=timeout)

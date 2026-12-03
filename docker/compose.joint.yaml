@@ -2,7 +2,8 @@
 services:
   floci-gws:
     build:
-      context: .
+      context: ..
+      dockerfile: docker/Dockerfile
       target: runtime
     image: ${FLOCI_GWS_IMAGE:-floci-gws:joint}
     environment:
@@ -39,7 +40,8 @@ services:
   workspace-e2e:
     profiles: [e2e]
     build:
-      context: .
+      context: ..
+      dockerfile: docker/Dockerfile
       target: e2e
     image: ${FLOCI_GWS_E2E_IMAGE:-floci-gws-e2e:local}
     environment:
@@ -53,7 +55,8 @@ services:
   standalone-smoke:
     profiles: [smoke]
     build:
-      context: .
+      context: ..
+      dockerfile: docker/Dockerfile
       target: smoke
     image: ${FLOCI_GWS_SMOKE_IMAGE:-floci-gws-smoke:joint}
     environment:

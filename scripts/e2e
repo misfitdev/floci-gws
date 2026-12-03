@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def main():
     project = "fgws-e2e-" + uuid.uuid4().hex[:12]
-    compose = ["docker", "compose", "-p", project, "-f", str(ROOT / "compose.joint.yaml"), "--profile", "e2e", "--profile", "smoke"]
+    compose = ["docker", "compose", "-p", project, "-f", str(ROOT / "docker/compose.joint.yaml"), "--profile", "e2e", "--profile", "smoke"]
     image_env, tags = images(project, "floci-gws", "workspace-e2e", "standalone-smoke")
     env = os.environ | image_env | {
         "FLOCI_GWS_AUTH_MODE": "local",
