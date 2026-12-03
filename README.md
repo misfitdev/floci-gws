@@ -1,5 +1,8 @@
 # floci-gws
 
+> [!NOTE]
+> **A friend of Floci.** floci-gws is an independent open-source project with its own maintainers and releases, separate from the official Floci project.
+
 floci-gws is a Google Workspace emulator for local development and integration testing. Use it to test Workspace API calls, Google-style sign-in, or delegated service-account access. Run it on its own or beside [floci-gcp](https://github.com/floci-io/floci-gcp) to test an application that uses Workspace and GCP together.
 
 ## Start the emulator
@@ -16,7 +19,7 @@ This starts a single Workspace organization, `example.test`, with in-memory stat
 To keep Workspace state across restarts, use the persistence override:
 
 ```sh
-docker compose -f compose.yaml -f compose.persistence.yaml up -d --build --wait floci-gws
+docker compose -f docker-compose.yml -f docker/compose.persistence.yaml up -d --build --wait floci-gws
 ```
 
 The SQLite database and journal live in a named volume under `/state`. Keep that volume to retain state. The Compose image runs as a fixed non-root user with a read-only root filesystem, dropped capabilities, and privilege escalation disabled. [Persistence and recovery](docs/PERSISTENCE.md) · [Container security](docs/CONTAINER_SECURITY.md)
@@ -64,10 +67,25 @@ Configure the app to discover the issuer at `http://127.0.0.1:4590`. Use matchin
 
 The service guides list supported methods and limits. Use the [API compatibility audit](docs/API_PARITY_AUDIT.md) and [coverage guide](docs/COVERAGE.md) to check the evidence behind compatibility claims.
 
-## Container releases
+## Releases
 
-See [releases](https://github.com/misfitdev/floci-gws/releases) for versioned Linux containers and their digests. The [release guide](docs/RELEASE.md) shows how to verify provenance and run a published image.
+See [GitHub Releases](https://github.com/misfitdev/floci-gws/releases) for Linux container images and the native Apple Silicon macOS archive, available starting with v0.2.0. The release guide shows how to verify and run the [macOS binary](docs/RELEASE.md#verify-and-run-on-apple-silicon) or [container image](docs/RELEASE.md#verify-and-run-an-image).
 
 ## Verify or contribute
 
 Run `go run ./cmd/standalone-smoke` against the default standalone stack with Go 1.27.4 or later. Run `python3 scripts/e2e` with Docker Compose for the disposable joint SDK workflow. The [CI guide](docs/CI.md) lists the full set of checks and local commands. See [CONTRIBUTING.md](CONTRIBUTING.md) for development and review, and [the implementation plan](docs/PLAN.md) for project scope.
+
+## Thank you, Floci
+
+```text
+THANKS
+
+████▓  █      ▓███▓  ▓████  ▓███▓
+█      █      █   █  █        █
+███▓   █      █   █  █        █
+█      █      █   █  █        █
+█      ████▓  ▓███▓  ▓████  ▓███▓
+          [ WITH LOVE ]
+```
+
+Thank you to the Floci maintainers and contributors for making it easier to build and test in the cloud from a laptop, and for making room for friends in the ecosystem. We’re glad we can bring Workspace into that workflow alongside floci-gcp. [Explore Floci](https://floci.io/)

@@ -2,6 +2,7 @@ services:
   floci-gws:
     build:
       context: .
+      dockerfile: docker/Dockerfile
       target: runtime
     image: ${FLOCI_GWS_IMAGE:-floci-gws:local}
     environment:
@@ -29,6 +30,7 @@ services:
       - smoke
     build:
       context: .
+      dockerfile: docker/Dockerfile
       target: smoke
     image: ${FLOCI_GWS_SMOKE_IMAGE:-floci-gws-smoke:local}
     environment:

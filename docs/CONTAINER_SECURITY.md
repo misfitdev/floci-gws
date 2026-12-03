@@ -6,7 +6,7 @@ This guide lists every image the repository runs, how each is hardened, and what
 
 | Image | Role | Base | Runs in | User | Read-only root | Other settings |
 | --- | --- | --- | --- | --- | --- | --- |
-| `floci-gws` (`Dockerfile` target `runtime`) | Emulator | `gcr.io/distroless/static-debian12:nonroot`, digest-pinned | Standalone, joint, DWD, E2E | `65532:65532` | Yes; SQLite under the `/state` volume | All capabilities dropped, `no-new-privileges`, `pids_limit: 128`, shell-free health check |
+| `floci-gws` (`docker/Dockerfile` target `runtime`) | Emulator | `gcr.io/distroless/static-debian12:nonroot`, digest-pinned | Standalone, joint, DWD, E2E | `65532:65532` | Yes; SQLite under the `/state` volume | All capabilities dropped, `no-new-privileges`, `pids_limit: 128`, shell-free health check |
 | `standalone-smoke` (target `smoke`) | Official-client test app | Same distroless base | Standalone and joint `smoke` profile | `65532:65532` | Yes | All capabilities dropped, `no-new-privileges` |
 | `workspace-e2e` (target `e2e`) | Official-client E2E app | Same distroless base | Joint `e2e` profile | `65532:65532` | Yes; evidence under the `/evidence` volume | All capabilities dropped, `no-new-privileges` |
 | `floci/floci-gcp` | GCP emulator, third-party | Not distroless: it has a shell and an entrypoint script | Joint only | `1001:0` (Compose override) | Yes; data under `/app/data`, `/tmp` as tmpfs | All capabilities dropped, `no-new-privileges`, `pids_limit: 512`, digest-pinned |

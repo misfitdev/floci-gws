@@ -6,36 +6,418 @@
   <meta name="description" content="Run a Google Workspace emulator for local development and integration testing.">
   <title>floci-gws | Google Workspace emulator</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/affiliation.css">
+  <script src="assets/thanks-parade.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="assets/affiliation.js" defer></script>
 </head>
 <body>
-  <header class="top">
-    <a class="wordmark" href="./">floci-gws</a>
-    <nav aria-label="Project links">
-      <a href="https://github.com/__GITHUB_REPOSITORY__">Source</a>
-      <a href="https://github.com/__GITHUB_REPOSITORY__/releases">Releases</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="site-navigation">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="floci-gws home, unofficial Workspace emulator" title="Unofficial Workspace emulator">
+        <img class="gws-logo" src="assets/floci-gws.svg" width="128" height="38" alt="">
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Toggle menu" aria-controls="ecosystem-menu" aria-expanded="false" hidden>
+        <span></span><span></span><span></span>
+      </button>
+      <div class="ecosystem-menu" id="ecosystem-menu">
+        <nav class="ecosystem-links" aria-label="Floci ecosystem">
+          <a href="https://floci.io/" aria-label="Home (floci.io)">Home</a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <a href="https://floci.io/aws/">AWS</a>
+          <a href="https://floci.io/az/">Azure</a>
+          <a href="https://floci.io/gcp/">GCP</a>
+          <a href="./" aria-current="page">GWS</a>
+          <a href="https://floci.io/oci/">OCI</a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <a href="https://floci.io/chronicle/">Chronicle</a>
+          <a href="https://floci.io/labs/">Labs</a>
+        </nav>
+        <div class="nav-tools">
+          <a class="nav-button" href="https://github.com/floci-io" aria-label="Floci on GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+          <button type="button" class="nav-button theme-toggle" aria-label="Dark theme" aria-pressed="false" hidden><svg class="sun-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="moon-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        </div>
+      </div>
+    </header>
+    <nav class="section-nav" aria-label="GWS sections">
+      <span class="section-label">GWS</span>
+      <div class="section-links">
+        <a href="#quickstart">Quick Start</a>
+        <a href="#examples">Examples</a>
+        <a href="#services">Capabilities</a>
+        <a href="#why">Why</a>
+      </div>
+      <a class="docs-link" href="docs/">Docs <span aria-hidden="true">↗</span></a>
     </nav>
-  </header>
-  <main>
-    <section class="intro" aria-labelledby="title">
-      <h1 id="title">Google Workspace for local testing</h1>
-      <p>Run Workspace API workflows, test Google-style sign-in, and exercise delegated service accounts on your machine. Run floci-gws alone or alongside <a href="https://github.com/floci-io/floci-gcp">floci-gcp</a>.</p>
-      <a class="button" href="https://github.com/__GITHUB_REPOSITORY__#start-the-emulator">Start the emulator</a>
+  </div>
+  <main id="main-content" tabindex="-1">
+    <div class="content">
+      <floci-affiliation-notice class="affiliation-notice" role="note" aria-label="Project affiliation">
+        <strong>A friend of Floci</strong>
+        <button type="button" class="affiliation-dismiss" hidden>Dismiss</button>
+        <p>floci-gws is an independent open-source project with its own maintainers and releases, separate from the official Floci project.</p>
+      </floci-affiliation-notice>
+    </div>
+    <section class="hero content" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">GWS on <span>localhost:4590</span></h1>
+        <p>Run Google Workspace integration tests locally or in CI. Browse supported API methods, test application sign-in, and exercise service-account delegation.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#quickstart">Get started</a>
+          <a class="text-action" href="https://github.com/__GITHUB_REPOSITORY__">floci-gws on GitHub</a>
+        </div>
+      </div>
+      <div class="hero-quickstart">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>floci-gws · :4590</span>
+            <button type="button" class="copy-button" hidden>Copy</button>
+          </div>
+          <pre tabindex="0" aria-label="Shell commands"><span class="terminal-comment"># Start the Workspace emulator</span>
+<code>git clone <span class="code-string">https://github.com/__GITHUB_REPOSITORY__.git</span> floci-gws
+docker compose <span class="code-accent">-f</span> floci-gws/docker-compose.yml \
+  up <span class="code-accent">-d</span> <span class="code-accent">--build</span> <span class="code-accent">--wait</span> floci-gws
+curl <span class="code-accent">--fail</span> <span class="code-string">http://127.0.0.1:4590/healthz</span></code></pre>
+          <span class="visually-hidden" role="status"></span>
+        </div>
+        <p class="terminal-note">Local test organization <code>example.test</code> on <code>:4590</code>.</p>
+        <p class="hero-facts">MIT licensed · local test auth · Docker Compose</p>
+        <a class="hero-more" href="#quickstart">Docker and persistence options</a>
+      </div>
     </section>
-    <section aria-labelledby="workflows">
-      <h2 id="workflows">What you can test</h2>
-      <dl>
-        <div><dt>Directory and group administration</dt><dd>Users, groups, memberships, aliases, organizational units, and Groups Settings.</dd></div>
-        <div><dt>Application sign-in and delegation</dt><dd>A local OIDC issuer for sign-in and configurable Workspace scopes for delegated service accounts.</dd></div>
-        <div><dt>Workspace workflows</dt><dd>Reports and watches, ownership transfers, selected Cloud Identity group operations, and Sheets values and org charts.</dd></div>
-      </dl>
-      <a href="https://github.com/__GITHUB_REPOSITORY__#supported-api-surfaces">Read the method guides and limits</a>
+
+    <section class="page-section alternate" id="quickstart" aria-labelledby="quickstart-title">
+      <div class="content">
+        <div data-reveal>
+          <p class="section-caption">Quick Start</p>
+          <h2 id="quickstart-title">Every way to run it.</h2>
+          <p>Run a published image with Docker or build from a checkout with Docker Compose. Both bind the emulator to localhost.</p>
+          <ul class="link-list">
+            <li><a href="#compose-title">Build with Docker Compose</a></li>
+            <li><a href="#docker-run-title">Run a published image</a></li>
+          </ul>
+        </div>
+        <div class="docker-guide" data-reveal="delayed">
+          <div class="docker-column">
+            <section aria-labelledby="docker-run-title">
+              <h3 id="docker-run-title">docker run</h3>
+              <p>Replace <code>DIGEST_FROM_RELEASE</code> with the SHA-256 digest from a <a href="https://github.com/__GITHUB_REPOSITORY__/releases">container release</a>. Use GitHub CLI to verify the attestation before starting the image.</p>
+              <div class="terminal">
+                <div class="terminal-bar">
+                  <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>bash</span>
+                  <button type="button" class="copy-button" aria-label="Copy docker run commands" hidden>Copy</button>
+                </div>
+                <pre tabindex="0" aria-label="Docker run commands"><code>image=<span class="code-string">ghcr.io/__GITHUB_REPOSITORY__@sha256:DIGEST_FROM_RELEASE</span>
+gh attestation verify <span class="code-string">&quot;oci://$image&quot;</span> \
+  <span class="code-accent">--repo</span> __GITHUB_REPOSITORY__ \
+  <span class="code-accent">--signer-workflow</span> \
+    __GITHUB_REPOSITORY__/.github/workflows/release.yml \
+  &amp;&amp; docker run <span class="code-accent">--rm</span> <span class="code-accent">--read-only</span> <span class="code-accent">--cap-drop</span>=ALL \
+    <span class="code-accent">--security-opt</span>=no-new-privileges \
+    <span class="code-accent">-e</span> <span class="code-accent">FLOCI_GWS_AUTH_MODE</span>=local \
+    <span class="code-accent">-e</span> <span class="code-accent">FLOCI_GWS_DOMAIN</span>=example.test \
+    <span class="code-accent">-p</span> 127.0.0.1:4590:4590 <span class="code-string">&quot;$image&quot;</span></code></pre>
+                <span class="visually-hidden" role="status"></span>
+              </div>
+              <p><a href="https://github.com/__GITHUB_REPOSITORY__/blob/main/docs/RELEASE.md#verify-and-run-an-image">Verify and run a published image</a></p>
+            </section>
+            <section aria-labelledby="health-title">
+              <h3 id="health-title">Check the local endpoint</h3>
+              <p>If you started the image with <code>docker run</code>, check it from another terminal.</p>
+              <div class="terminal">
+                <div class="terminal-bar">
+                  <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>bash</span>
+                  <button type="button" class="copy-button" aria-label="Copy health check command" hidden>Copy</button>
+                </div>
+                <pre tabindex="0" aria-label="Health check command"><code>curl <span class="code-accent">--fail</span> <span class="code-string">http://127.0.0.1:4590/healthz</span></code></pre>
+                <span class="visually-hidden" role="status"></span>
+              </div>
+            </section>
+          </div>
+          <div class="docker-column">
+            <section aria-labelledby="compose-title">
+              <h3 id="compose-title">Docker Compose</h3>
+              <p>Run from the checkout using its <a href="https://github.com/__GITHUB_REPOSITORY__/blob/main/docker-compose.yml">Compose configuration</a>. This starts with in-memory state. Use <code>docker compose down</code> when you finish.</p>
+              <div class="terminal">
+                <div class="terminal-bar">
+                  <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>bash</span>
+                  <button type="button" class="copy-button" aria-label="Copy docker compose commands" hidden>Copy</button>
+                </div>
+                <pre tabindex="0" aria-label="Docker Compose commands"><code>docker compose up <span class="code-accent">-d</span> <span class="code-accent">--build</span> <span class="code-accent">--wait</span> floci-gws
+curl <span class="code-accent">--fail</span> <span class="code-string">http://127.0.0.1:4590/healthz</span></code></pre>
+                <span class="visually-hidden" role="status"></span>
+              </div>
+            </section>
+            <section aria-labelledby="persistence-title">
+              <h3 id="persistence-title">Start with persistence</h3>
+              <p>Persist Workspace state across restarts with SQLite in a named Docker volume.</p>
+              <div class="terminal">
+                <div class="terminal-bar">
+                  <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>bash</span>
+                  <button type="button" class="copy-button" aria-label="Copy SQLite startup commands" hidden>Copy</button>
+                </div>
+                <pre tabindex="0" aria-label="SQLite startup commands"><code>docker compose <span class="code-accent">-f</span> docker-compose.yml <span class="code-accent">-f</span> docker/compose.persistence.yaml \
+  up <span class="code-accent">-d</span> <span class="code-accent">--build</span> <span class="code-accent">--wait</span> floci-gws</code></pre>
+                <span class="visually-hidden" role="status"></span>
+              </div>
+              <p><a href="https://github.com/__GITHUB_REPOSITORY__/blob/main/docs/PERSISTENCE.md">Persistence and recovery</a></p>
+            </section>
+            <section aria-labelledby="joint-title">
+              <h3 id="joint-title">Run Workspace and GCP together</h3>
+              <p>From the checkout, use <code>just</code> to start both emulators with Docker Compose. Workspace uses port <code>4590</code> and GCP uses <code>4588</code> by default. Both keep state across restarts.</p>
+              <div class="terminal">
+                <div class="terminal-bar">
+                  <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>bash</span>
+                  <button type="button" class="copy-button" aria-label="Copy joint startup command" hidden>Copy</button>
+                </div>
+                <pre tabindex="0" aria-label="Joint startup command"><code>just <span class="code-accent">joint</span></code></pre>
+                <span class="visually-hidden" role="status"></span>
+              </div>
+              <p>Run <code>just joint-stop</code> when you finish. See the <a href="https://github.com/__GITHUB_REPOSITORY__#run-workspace-and-gcp-side-by-side">joint setup guide</a> for endpoint and persistence options.</p>
+            </section>
+          </div>
+        </div>
+      </div>
     </section>
-    <section aria-labelledby="images">
-      <h2 id="images">Container releases</h2>
-      <p>GitHub Releases list the versioned images, supported architectures, and digests for verification.</p>
-      <a href="https://github.com/__GITHUB_REPOSITORY__/releases">Browse container releases</a>
+
+    <section class="page-section" id="examples" aria-labelledby="examples-title">
+      <div class="content">
+        <div data-reveal>
+          <p class="section-caption">Examples</p>
+          <h2 id="examples-title">Test a Workspace workflow.</h2>
+          <p>List Workspace groups with the official Go client, configure local sign-in, or run the delegated-access verification.</p>
+        </div>
+        <div class="examples-shell" data-reveal="delayed">
+          <div class="example-tabs" role="tablist" aria-label="Workspace examples" hidden>
+          <button type="button" id="example-tab-directory" role="tab" aria-controls="example-directory">Directory</button>
+          <button type="button" id="example-tab-oidc" role="tab" aria-controls="example-oidc">OIDC sign-in</button>
+          <button type="button" id="example-tab-delegation" role="tab" aria-controls="example-delegation">Delegation</button>
+          </div>
+          <section class="example-panel" id="example-directory" aria-labelledby="example-directory-title">
+            <h3 id="example-directory-title">Directory</h3>
+            <div class="terminal example-terminal">
+              <button type="button" class="copy-button" aria-label="Copy directory go example" hidden>Copy</button>
+              <pre tabindex="0" aria-label="Directory Go example"><code><span class="code-accent">package</span> main
+
+<span class="code-accent">import</span> (
+	<span class="code-string">&quot;context&quot;</span>
+	<span class="code-string">&quot;log&quot;</span>
+	<span class="code-string">&quot;net/http&quot;</span>
+	<span class="code-string">&quot;time&quot;</span>
+
+	directory <span class="code-string">&quot;google.golang.org/api/admin/directory/v1&quot;</span>
+	<span class="code-string">&quot;google.golang.org/api/option&quot;</span>
+)
+
+<span class="code-accent">func</span> main() {
+	client := &amp;http.Client{Timeout: 8 * time.Second}
+	dir, err := directory.NewService(context.Background(),
+		option.WithEndpoint(<span class="code-string">&quot;http://127.0.0.1:4590/&quot;</span>),
+		option.WithHTTPClient(client),
+	)
+	<span class="code-accent">if</span> err != <span class="code-accent">nil</span> {
+		log.Fatal(err)
+	}
+	groups, err := dir.Groups.List().
+		Customer(<span class="code-string">&quot;my_customer&quot;</span>).
+		Do()
+	<span class="code-accent">if</span> err != <span class="code-accent">nil</span> {
+		log.Fatal(err)
+	}
+	log.Printf(<span class="code-string">&quot;Groups: %d&quot;</span>, len(groups.Groups))
+}
+</code></pre>
+              <span class="visually-hidden" role="status"></span>
+            </div>
+            <p>Save this as <code>directory-example.go</code> in the checkout, then run <code>go run ./directory-example.go</code> with the standalone emulator running. An empty test organization can return zero groups.</p>
+          </section>
+          <section class="example-panel" id="example-oidc" aria-labelledby="example-oidc-title">
+            <h3 id="example-oidc-title">OIDC sign-in</h3>
+            <div class="terminal example-terminal">
+              <button type="button" class="copy-button" aria-label="Copy oidc setup commands" hidden>Copy</button>
+              <pre tabindex="0" aria-label="OIDC setup commands"><code><span class="code-accent">FLOCI_GWS_OIDC_ISSUER</span>=<span class="code-string">http://127.0.0.1:4590</span> \
+<span class="code-accent">FLOCI_GWS_OIDC_CLIENTS</span>=<span class="code-string">&#x27;[{
+  &quot;client_id&quot;: &quot;local-app&quot;,
+  &quot;client_secret&quot;: &quot;local-test-secret&quot;,
+  &quot;redirect_uris&quot;: [&quot;http://127.0.0.1:8080/callback&quot;]
+}]&#x27;</span> \
+just joint
+
+curl <span class="code-accent">--fail</span> <span class="code-string">http://127.0.0.1:4590/.well-known/openid-configuration</span></code></pre>
+              <span class="visually-hidden" role="status"></span>
+            </div>
+            <p>Start a fresh joint stack with a test-only client and check issuer discovery. Seed an active Directory test user and <a href="https://github.com/__GITHUB_REPOSITORY__/blob/main/docs/OIDC_SUPPORT.md#configure-a-relying-party">configure your app’s callback</a> to complete sign-in.</p>
+          </section>
+          <section class="example-panel" id="example-delegation" aria-labelledby="example-delegation-title">
+            <h3 id="example-delegation-title">Delegation</h3>
+            <div class="terminal example-terminal">
+              <button type="button" class="copy-button" aria-label="Copy delegation verification command" hidden>Copy</button>
+              <pre tabindex="0" aria-label="Delegation verification command"><code>python3 <span class="code-accent">scripts/dwd-e2e</span></code></pre>
+              <span class="visually-hidden" role="status"></span>
+            </div>
+            <p>Run this from the checkout with Docker Compose installed. It exercises a delegated write, restart, and grant revocation in a disposable local stack. See the <a href="https://github.com/__GITHUB_REPOSITORY__/blob/main/docs/DWD_SUPPORT.md#verification">delegation verification guide</a>.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section alternate" id="services" aria-labelledby="services-title">
+      <div class="content">
+        <div data-reveal>
+          <p class="section-caption">floci-gws · GWS capabilities</p>
+          <h2 id="services-title">8 GWS capabilities. All of them free.</h2>
+          <p>Test Google sign-in, domain-wide delegation, and Workspace API calls against a local test organization. No live Workspace tenant required.</p>
+        </div>
+        <ul class="capability-grid" data-reveal="delayed">
+          <li>
+            <a class="capability-card" href="https://developers.google.com/identity/openid-connect/openid-connect" target="_blank" rel="noopener noreferrer" title="Google sign-in (since v0.1.0): official documentation">
+              <svg class="capability-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6M3 12h12m-5-5 5 5-5 5"/></svg>
+              <strong>Google sign-in</strong>
+              <code>OpenID Connect</code>
+              <span class="capability-since">since v0.1.0</span>
+            </a>
+          </li>
+          <li>
+            <a class="capability-card" href="https://developers.google.com/identity/protocols/oauth2/service-account#delegatingauthority" target="_blank" rel="noopener noreferrer" title="Domain-wide delegation (since v0.1.0): official documentation">
+              <svg class="capability-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="4"/><path d="m11 11 9 9m-4-4 3-3m-1 5 2-2"/></svg>
+              <strong>Domain-wide delegation</strong>
+              <code>JWT bearer grant</code>
+              <span class="capability-since">since v0.1.0</span>
+            </a>
+          </li>
+          <li>
+            <a class="capability-card" href="https://developers.google.com/workspace/admin/directory/reference/rest" target="_blank" rel="noopener noreferrer" title="Directory (since v0.1.0): official documentation">
+              <svg class="capability-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M5.5 16a3.5 3.5 0 0 1 7 0M15 9h3m-3 4h3"/></svg>
+              <strong>Directory</strong>
+              <code>users.list</code>
+              <span class="capability-since">since v0.1.0</span>
+            </a>
+          </li>
+          <li>
+            <a class="capability-card" href="https://developers.google.com/workspace/admin/groups-settings/v1/reference/groups" target="_blank" rel="noopener noreferrer" title="Groups Settings (since v0.1.0): official documentation">
+              <svg class="capability-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--bg)"/><circle cx="16" cy="12" r="2" fill="var(--bg)"/><circle cx="10" cy="18" r="2" fill="var(--bg)"/></svg>
+              <strong>Groups Settings</strong>
+              <code>groups.get</code>
+              <span class="capability-since">since v0.1.0</span>
+            </a>
+          </li>
+          <li>
+            <a class="capability-card" href="https://developers.google.com/workspace/admin/reports/reference/rest" target="_blank" rel="noopener noreferrer" title="Reports and watches (since v0.1.0): official documentation">
+              <svg class="capability-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v14h16M8 15v-3m4 3V8m4 7v-5m4 5V6"/></svg>
+              <strong>Reports and watches</strong>
+              <code>activities.watch</code>
+              <span class="capability-since">since v0.1.0</span>
+            </a>
+          </li>
+          <li>
+            <a class="capability-card" href="https://developers.google.com/workspace/admin/data-transfer/reference/rest" target="_blank" rel="noopener noreferrer" title="Data Transfer (since v0.1.0): official documentation">
+              <svg class="capability-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg>
+              <strong>Data Transfer</strong>
+              <code>transfers.insert</code>
+              <span class="capability-since">since v0.1.0</span>
+            </a>
+          </li>
+          <li>
+            <a class="capability-card" href="https://docs.cloud.google.com/identity/docs/reference/rest/v1/groups" target="_blank" rel="noopener noreferrer" title="Cloud Identity (since v0.1.0): official documentation">
+              <svg class="capability-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v5c0 4 3.5 7.7 8 10 4.5-2.3 8-6 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <strong>Cloud Identity</strong>
+              <code>groups.lookup</code>
+              <span class="capability-since">since v0.1.0</span>
+            </a>
+          </li>
+          <li>
+            <a class="capability-card" href="https://developers.google.com/workspace/sheets/api/reference/rest" target="_blank" rel="noopener noreferrer" title="Sheets (since v0.1.0): official documentation">
+              <svg class="capability-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11m6-11v11"/></svg>
+              <strong>Sheets</strong>
+              <code>spreadsheets.<wbr>values.<wbr>get</code>
+              <span class="capability-since">since v0.1.0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="page-section" id="why" aria-labelledby="why-title">
+      <div class="content">
+        <div data-reveal>
+          <p class="section-caption">Why floci-gws</p>
+          <h2 id="why-title">The Workspace clients you already use.</h2>
+          <p>Point the official Google Workspace Go clients at <code>localhost:4590</code> to test your integration against a local organization.</p>
+        </div>
+        <div class="why-benefits" data-reveal="delayed">
+          <div class="why-grid">
+            <div>
+              <h3>Official Go clients</h3>
+              <p>Set an explicit emulator endpoint and use the same client methods for supported operations.</p>
+            </div>
+            <div>
+              <h3>Repeatable test data</h3>
+              <p>Seed users and groups from fixtures. Start fresh in memory for CI runs, or keep state in SQLite across restarts.</p>
+            </div>
+            <div>
+              <h3>Local sign-in</h3>
+              <p>Use the local OpenID Connect issuer to test account selection, the redirect callback, and your application session.</p>
+            </div>
+            <div>
+              <h3>Delegated access</h3>
+              <p>Test domain-wide delegation with service-account grants, required scopes, and delegated user checks.</p>
+            </div>
+          </div>
+        </div>
+        <div class="floci-thanks">
+          <h3>Thank you, Floci!</h3>
+          <p>Thank you to the Floci maintainers and contributors for making it easier to build and test in the cloud from a laptop, and for making room for friends in the ecosystem. We’re glad we can bring Workspace into that workflow alongside floci-gcp.</p>
+          <a id="explore-floci" href="https://floci.io/">Explore Floci</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section alternate" id="open-source" aria-labelledby="closing-title">
+      <div class="content cloud-closing" data-reveal>
+        <div class="closing-copy">
+          <h2 id="closing-title">Workspace, without the subscription.</h2>
+          <p>No Workspace subscription, no verified domain, no production credentials. Run against a local test organization in development or CI.</p>
+          <a class="primary-button" href="https://github.com/__GITHUB_REPOSITORY__">floci-gws on GitHub</a>
+          <nav class="closing-links" aria-label="Other Floci emulators">
+            <span>Other emulators:</span>
+            <a href="https://floci.io/aws/">AWS</a>
+            <a href="https://floci.io/az/">Azure</a>
+            <a href="https://floci.io/gcp/">GCP</a>
+            <a href="https://floci.io/oci/">OCI</a>
+          </nav>
+        </div>
+        <dl class="closing-facts" aria-label="floci-gws at a glance">
+          <div><dt>license</dt><dd>MIT</dd></div>
+          <div><dt>production credentials</dt><dd>none</dd></div>
+          <div><dt>Workspace subscription</dt><dd>none</dd></div>
+          <div><dt>emulator cost</dt><dd>$0</dd></div>
+        </dl>
+      </div>
     </section>
   </main>
-  <footer><a href="https://github.com/__GITHUB_REPOSITORY__/blob/main/LICENSE">MIT license</a></footer>
+
+  <footer class="cloud-footer">
+    <a class="brand footer-brand" href="./" aria-label="floci-gws home">
+      <img class="gws-logo" src="assets/floci-gws.svg" width="108" height="32" alt="">
+    </a>
+    <nav class="footer-links" aria-label="Floci ecosystem and project links">
+      <a href="https://floci.io/">← All Products</a>
+      <a href="https://github.com/__GITHUB_REPOSITORY__" target="_blank" rel="noopener noreferrer">floci-gws on GitHub</a>
+      <a href="https://floci.io/aws/">floci (AWS)</a>
+      <a href="https://floci.io/az/">floci-az (Azure)</a>
+      <a href="https://floci.io/gcp/">floci-gcp (GCP)</a>
+      <a href="https://floci.io/oci/">floci-oci (OCI)</a>
+      <a href="https://github.com/floci-io/floci-cli" target="_blank" rel="noopener noreferrer">floci-cli</a>
+      <a href="https://github.com/floci-io/floci-ui" target="_blank" rel="noopener noreferrer">floci-ui</a>
+    </nav>
+    <p class="footer-copy"><a href="https://github.com/__GITHUB_REPOSITORY__/blob/main/LICENSE">MIT License</a> · Built with Go · <a href="https://floci.io/contact/">Contact</a></p>
+  </footer>
 </body>
 </html>

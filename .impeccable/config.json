@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-02T19:37:59.897Z",
+        "reason": "Agent: the approved Floci CloudHero terminal uses the same 2px cloud accent and 10px top corner radius, as verified in upstream CloudHero.astro."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-02T19:37:59.924Z",
+        "reason": "Agent: Quick Start and API coverage use full-width background bands. Their inner content has 20px left and right insets on mobile and 170px at 1440px, verified in Chromium."
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-02T20:37:14.781Z",
+        "reason": "Agent: Floci cloud pages label each anchored section above its heading. GWS follows the GCP page label pattern for Quick Start, Examples, Services, and Why under the requested shared brand identity."
+      }
+    ]
+  }
+}

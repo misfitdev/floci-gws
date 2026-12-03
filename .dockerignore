@@ -1,5 +1,6 @@
 **
-!Dockerfile
+!docker/
+!docker/Dockerfile
 !go.mod
 !go.sum
 !cmd/

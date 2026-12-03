@@ -3,7 +3,7 @@ name: GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'docs/**', 'mkdocs.yml', 'CONTRIBUTING.md', 'README.md', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -30,11 +30,16 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        id: pages
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.13'
+      - name: Install documentation dependencies
+        run: python3 -m pip install -r site/docs-preview/requirements.txt
       - name: Build static site
-        run: |
-          mkdir -p "$RUNNER_TEMP/site"
-          sed "s|__GITHUB_REPOSITORY__|$GITHUB_REPOSITORY|g" site/index.html > "$RUNNER_TEMP/site/index.html"
-          cp site/style.css "$RUNNER_TEMP/site/"
+        env:
+          FLOCI_GWS_DOCS_URL: ${{ steps.pages.outputs.base_url }}/docs/
+        run: bash site/build.sh "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ${{ runner.temp }}/site
