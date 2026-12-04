@@ -2,7 +2,7 @@
 set -euo pipefail
 
 output_dir=${1:?Pass the directory for the built site}
-repository=${GITHUB_REPOSITORY:-misfitdev/floci-gws}
+repository=${GITHUB_REPOSITORY:-misfitdev/gws-floci}
 
 mkdir -p "$output_dir"
 output_dir=$(cd "$output_dir" && pwd)

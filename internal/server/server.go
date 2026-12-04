@@ -5,10 +5,10 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/misfitdev/floci-gws/internal/directory"
-	"github.com/misfitdev/floci-gws/internal/dwd"
-	"github.com/misfitdev/floci-gws/internal/oidc"
-	"github.com/misfitdev/floci-gws/internal/responsefields"
+	"github.com/misfitdev/gws-floci/internal/directory"
+	"github.com/misfitdev/gws-floci/internal/dwd"
+	"github.com/misfitdev/gws-floci/internal/oidc"
+	"github.com/misfitdev/gws-floci/internal/responsefields"
 )
 
 // Handler creates an isolated in-memory Workspace API server.

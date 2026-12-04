@@ -1,5 +1,5 @@
 ---
-name: floci-gws
+name: gws-floci
 description: An unofficial Workspace emulator with a site aligned to Floci’s ecosystem.
 colors:
   floci-indigo: "#53549a"
@@ -106,13 +106,13 @@ components:
     height: "45px"
 ---
 
-# Design System — floci-gws
+# Design System — gws-floci
 
 ## Overview
 
 **Creative North Star:** "An independent project in the Floci ecosystem"
 
-Use Floci’s cloud-page layout for the homepage and floci-gcp’s MkDocs Material patterns for documentation. The stamped **UNOFFICIAL** wordmark identifies floci-gws across both surfaces. Workspace purple identifies GWS, and Floci indigo connects shared controls to the ecosystem.
+Use Floci’s cloud-page layout for the homepage and floci-gcp’s MkDocs Material patterns for documentation. The stamped **UNOFFICIAL** wordmark identifies gws-floci across both surfaces. Workspace purple identifies GWS, and Floci indigo connects shared controls to the ecosystem.
 
 Large Sora headings sit above plain, compact body text. Background changes separate sections, and fine rules separate capability cards. The dark terminal gives the setup commands a distinct surface in either theme.
 
@@ -201,7 +201,7 @@ Flat rectangular cards share square edges and thin borders. Each pairs a purple 
 
 ### Project affiliation
 
-Use the supplied [stamped SVG](site/assets/floci-gws.svg) as the floci-gws mark. The homepage header and footer logos link to floci-gws Home. The footer’s All Products link leads to Floci.
+Use the supplied [stamped SVG](site/assets/gws-floci.svg) as the gws-floci mark. The homepage header and footer logos link to gws-floci Home. The footer’s All Products link leads to Floci.
 
 The homepage and docs Home share a raised, muted-blue “A friend of Floci” note near the top of the content. The note has a keyboard-accessible Dismiss button, and dismissal is shared across both pages through browser storage. Docs Home also states the project’s unofficial status in its introduction, and the README uses a permanent GitHub callout. [Notice styles](site/assets/affiliation.css) · [Notice behavior](site/assets/affiliation.js)
 
@@ -219,7 +219,7 @@ Heading permalinks appear on hover or keyboard focus and copy the section URL. T
 
 - Do pair the shared Floci action color with the Workspace accent roles.
 - Do keep long commands readable with controlled scrolling or wrapping.
-- Do link capability cards to Google’s documentation and link separately to floci-gws support and limits.
+- Do link capability cards to Google’s documentation and link separately to gws-floci support and limits.
 
 ### Don't
 

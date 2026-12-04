@@ -7,7 +7,7 @@ ARG TARGETOS
 ARG TARGETARCH
 
 FROM build-env AS build
-RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags='-s -w' -o /out/floci-gws ./cmd/floci-gws
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags='-s -w' -o /out/gws-floci ./cmd/gws-floci
 RUN mkdir -p /out/state
 
 FROM build-env AS smoke-build
@@ -29,9 +29,9 @@ USER 65532:65532
 ENTRYPOINT ["/workspace-e2e"]
 
 FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab AS runtime
-COPY --from=build /out/floci-gws /floci-gws
+COPY --from=build /out/gws-floci /gws-floci
 COPY --chown=65532:65532 --from=build /out/state /state
 USER 65532:65532
 EXPOSE 4590
-HEALTHCHECK --interval=10s --timeout=3s --start-period=5s CMD ["/floci-gws", "--healthcheck"]
-ENTRYPOINT ["/floci-gws"]
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s CMD ["/gws-floci", "--healthcheck"]
+ENTRYPOINT ["/gws-floci"]

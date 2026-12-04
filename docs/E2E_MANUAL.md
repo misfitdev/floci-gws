@@ -10,7 +10,7 @@ From the repository root. If a default port is occupied, set `FLOCI_GWS_MANUAL_P
 
 ```sh
 dc() { docker compose -p fgws-manual -f docker/compose.joint.yaml -f docker/compose.e2e.manual.yaml "$@"; }
-dc up -d --build --wait --wait-timeout 90 floci-gws floci-gcp
+dc up -d --build --wait --wait-timeout 90 gws-floci floci-gcp
 export E2E_GWS=http://127.0.0.1:${FLOCI_GWS_MANUAL_PORT:-4590}
 export E2E_GCP=http://127.0.0.1:${FLOCI_GCP_MANUAL_PORT:-4588}
 curl --fail "$E2E_GWS/healthz"
@@ -161,16 +161,16 @@ Save full Workspace state, restart both emulators, then compare it:
 
 ```sh
 gws "$E2E_GWS/_floci/state" | jq -S . > "$E2E_WORK/expected.json"
-dc stop --timeout 15 floci-gws floci-gcp
-for service in floci-gws floci-gcp; do
+dc stop --timeout 15 gws-floci floci-gcp
+for service in gws-floci floci-gcp; do
   docker inspect --format '{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}' "$(dc ps -a -q "$service")"
 done
-dc up -d --wait --wait-timeout 90 floci-gws floci-gcp
+dc up -d --wait --wait-timeout 90 gws-floci floci-gcp
 gws "$E2E_GWS/_floci/state" | jq -S . > "$E2E_WORK/restarted.json"
 cmp "$E2E_WORK/expected.json" "$E2E_WORK/restarted.json"
 ```
 
-For the stop check, expect `exited 0 false` for floci-gws. floci-gcp can also exit with 143 after handling SIGTERM. Exit 137 indicates a kill.
+For the stop check, expect `exited 0 false` for gws-floci. floci-gcp can also exit with 143 after handling SIGTERM. Exit 137 indicates a kill.
 
 Repeat the independent membership, settings, security label, spreadsheet, chart, transfer, owner and suspended-user GET checks from steps 4–6. The source user must still be suspended. Publish and pull a fresh GCP message to verify the independent request path after restart (this does not assert GCP queue durability):
 
@@ -202,8 +202,8 @@ Stop the callback helper with Ctrl-C. While it is offline, enqueue another notif
 ```sh
 gws -X POST "$E2E_GWS/admin/directory/v1/groups" -d '{"email":"e2e-replay@example.test","name":"E2E Replay"}'
 gws "$E2E_GWS/_floci/state" | jq -S . > "$E2E_WORK/expected.json"
-dc kill floci-gws floci-gcp
-dc up -d --wait --wait-timeout 90 floci-gws floci-gcp
+dc kill gws-floci floci-gcp
+dc up -d --wait --wait-timeout 90 gws-floci floci-gcp
 gws "$E2E_GWS/_floci/state" | jq -S . > "$E2E_WORK/restarted.json"
 cmp "$E2E_WORK/expected.json" "$E2E_WORK/restarted.json"
 ```

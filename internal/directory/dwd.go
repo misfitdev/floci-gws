@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/misfitdev/floci-gws/internal/dwd"
+	"github.com/misfitdev/gws-floci/internal/dwd"
 )
 
 // DWDSubject is read with the Workspace request lock held by the caller.

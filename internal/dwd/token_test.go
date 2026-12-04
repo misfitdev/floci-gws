@@ -40,7 +40,7 @@ func TestNearExpiryReplayRenewsOrReturnsCachedBearerAtQuota(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	const audience = "http://floci-gws:4590/token"
+	const audience = "http://gws-floci:4590/token"
 	a := &Authority{store: subjectStore{subject}, tokenURL: audience, now: func() time.Time { return now },
 		grants: map[string]registeredGrant{}, accounts: map[string]string{},
 		tokens: make(map[[32]byte]accessToken), exchanged: make(map[[32]byte]exchangedAssertion)}

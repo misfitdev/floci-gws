@@ -1,12 +1,12 @@
 # Container security
 
-This guide lists every image the repository runs, how each is hardened, and what a compromised process inside one could still reach. It describes local and CI test stacks; floci-gws is not a production service.
+This guide lists every image the repository runs, how each is hardened, and what a compromised process inside one could still reach. It describes local and CI test stacks; gws-floci is not a production service.
 
 ## Image inventory
 
 | Image | Role | Base | Runs in | User | Read-only root | Other settings |
 | --- | --- | --- | --- | --- | --- | --- |
-| `floci-gws` (`docker/Dockerfile` target `runtime`) | Emulator | `gcr.io/distroless/static-debian12:nonroot`, digest-pinned | Standalone, joint, DWD, E2E | `65532:65532` | Yes; SQLite under the `/state` volume | All capabilities dropped, `no-new-privileges`, `pids_limit: 128`, shell-free health check |
+| `gws-floci` (`docker/Dockerfile` target `runtime`) | Emulator | `gcr.io/distroless/static-debian12:nonroot`, digest-pinned | Standalone, joint, DWD, E2E | `65532:65532` | Yes; SQLite under the `/state` volume | All capabilities dropped, `no-new-privileges`, `pids_limit: 128`, shell-free health check |
 | `standalone-smoke` (target `smoke`) | Official-client test app | Same distroless base | Standalone and joint `smoke` profile | `65532:65532` | Yes | All capabilities dropped, `no-new-privileges` |
 | `workspace-e2e` (target `e2e`) | Official-client E2E app | Same distroless base | Joint `e2e` profile | `65532:65532` | Yes; evidence under the `/evidence` volume | All capabilities dropped, `no-new-privileges` |
 | `floci/floci-gcp` | GCP emulator, third-party | Not distroless: it has a shell and an entrypoint script | Joint only | `1001:0` (Compose override) | Yes; data under `/app/data`, `/tmp` as tmpfs | All capabilities dropped, `no-new-privileges`, `pids_limit: 512`, digest-pinned |
@@ -19,18 +19,18 @@ No service is privileged, shares a host namespace (PID, network, IPC, or user), 
 ## Check a running stack
 
 ```sh
-container_id=$(docker compose ps -q floci-gws)
+container_id=$(docker compose ps -q gws-floci)
 docker inspect "$container_id" --format '{{.Config.User}} ro={{.HostConfig.ReadonlyRootfs}} priv={{.HostConfig.Privileged}} drop={{.HostConfig.CapDrop}} sec={{.HostConfig.SecurityOpt}} pid={{.HostConfig.PidMode}} net={{.HostConfig.NetworkMode}} ports={{.HostConfig.PortBindings}}'
 docker run --rm --pid="container:$container_id" alpine sh -c 'grep -E "^(Uid|Gid|CapEff|CapBnd|NoNewPrivs|Seccomp):" /proc/1/status'
 ```
 
 Expect UID and GID `65532`, `CapEff` and `CapBnd` of `0000000000000000`, `NoNewPrivs: 1`, and `Seccomp: 2` (Docker's default filter). For the joint stack, run the same commands against `floci-gcp` and expect UID `1001`, GID `0`, and the same capability and seccomp values. The hosted container job checks the `docker inspect` values on every run.
 
-On 2026-12-01 these checks produced the expected values for `floci-gws` in the standalone stack and for both services in `just joint`, on Docker Engine 29.8.2 in OrbStack on macOS (arm64). Rootless Docker and Linux hosts with user-namespace remapping were not tested.
+On 2026-12-01 these checks produced the expected values for `gws-floci` in the standalone stack and for both services in `just joint`, on Docker Engine 29.8.2 in OrbStack on macOS (arm64). Rootless Docker and Linux hosts with user-namespace remapping were not tested.
 
 ## What a compromised container can reach
 
-If an attacker controls the floci-gws process:
+If an attacker controls the gws-floci process:
 
 - Everything the process holds: Workspace state, the DWD admin token, OIDC client secrets, and issued bearer tokens. These are test credentials only; never configure real ones.
 - The `/state` volume, read and write.

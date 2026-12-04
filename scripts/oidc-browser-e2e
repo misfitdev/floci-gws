@@ -126,7 +126,7 @@ def existing_stack(directory):
 def disposable_stack(directory):
     issuer = "http://workspace.test:4590"
     project = "fgws-browser-" + uuid.uuid4().hex[:12]
-    image_env, tags = images(project, "floci-gws", "workspace-e2e")
+    image_env, tags = images(project, "gws-floci", "workspace-e2e")
     env = os.environ | image_env | {
         "FLOCI_DEV_PROJECT": project,
         "FLOCI_DEV_PERSISTENCE": "on",
@@ -140,7 +140,7 @@ def disposable_stack(directory):
     # the published loopback bindings without changing either OIDC URL.
     override = directory / "issuer.yaml"
     override.write_text("""services:
-  floci-gws:
+  gws-floci:
     ports: !override ["127.0.0.1::4590"]
     networks:
       default:
@@ -151,9 +151,9 @@ def disposable_stack(directory):
     compose = COMPOSE + ["-f", str(override), "--profile", "e2e"]
     with disposable(compose, env, ROOT, tags):
         subprocess.run(compose + ["build", "workspace-e2e"], cwd=ROOT, env=env, check=True, timeout=600)
-        subprocess.run(compose + ["up", "-d", "--build", "--wait", "--wait-timeout", "90", "floci-gws", "floci-gcp"],
+        subprocess.run(compose + ["up", "-d", "--build", "--wait", "--wait-timeout", "90", "gws-floci", "floci-gcp"],
                        cwd=ROOT, env=env, check=True, timeout=600)
-        workspace_port = published_port(compose + ["port", "floci-gws", "4590"], ROOT, env)
+        workspace_port = published_port(compose + ["port", "gws-floci", "4590"], ROOT, env)
         container = env["FLOCI_DEV_PROJECT"] + "-app"
         check_browser(compose + [
             "run", "--name", container, "-T", "--no-deps", "-p", "127.0.0.1::8080",

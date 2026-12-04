@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/misfitdev/floci-gws/internal/server"
+	"github.com/misfitdev/gws-floci/internal/server"
 	datatransfer "google.golang.org/api/admin/datatransfer/v1"
 	directory "google.golang.org/api/admin/directory/v1"
 	reports "google.golang.org/api/admin/reports/v1"

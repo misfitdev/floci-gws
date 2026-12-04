@@ -12,12 +12,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 def main():
     project = "fgws-e2e-" + uuid.uuid4().hex[:12]
     compose = ["docker", "compose", "-p", project, "-f", str(ROOT / "docker/compose.joint.yaml"), "--profile", "e2e", "--profile", "smoke"]
-    image_env, tags = images(project, "floci-gws", "workspace-e2e", "standalone-smoke")
+    image_env, tags = images(project, "gws-floci", "workspace-e2e", "standalone-smoke")
     env = os.environ | image_env | {
         "FLOCI_GWS_AUTH_MODE": "local",
         "FLOCI_GWS_DWD_TOKEN_URL": "",
         "FLOCI_GWS_DWD_ADMIN_TOKEN": "",
-        "FLOCI_GWS_OIDC_ISSUER": "http://floci-gws:4590",
+        "FLOCI_GWS_OIDC_ISSUER": "http://gws-floci:4590",
         "FLOCI_GWS_OIDC_CLIENTS": "",
     }
 
@@ -26,13 +26,13 @@ def main():
     def stage(name):
         run("run", "--rm", "--use-aliases", "workspace-e2e", name, timeout=120)
     with disposable(compose, env, ROOT, tags):
-        run("build", "floci-gws", "workspace-e2e", "standalone-smoke", timeout=900)
+        run("build", "gws-floci", "workspace-e2e", "standalone-smoke", timeout=900)
         run("pull", "--policy", "missing", "floci-gcp", timeout=600)
-        run("up", "-d", "--wait", "--wait-timeout", "90", "floci-gws", "floci-gcp", timeout=120)
+        run("up", "-d", "--wait", "--wait-timeout", "90", "gws-floci", "floci-gcp", timeout=120)
         stage("seed")
-        run("stop", "--timeout", "15", "floci-gws", "floci-gcp", timeout=45)
+        run("stop", "--timeout", "15", "gws-floci", "floci-gcp", timeout=45)
         # A successful Compose stop can hide a timeout followed by SIGKILL.
-        for service, allowed in (("floci-gws", {"0"}), ("floci-gcp", {"0", "143"})):
+        for service, allowed in (("gws-floci", {"0"}), ("floci-gcp", {"0", "143"})):
             container = subprocess.check_output(compose + ["ps", "-a", "-q", service],
                                                 cwd=ROOT, env=env, text=True, timeout=15).strip()
             state = subprocess.check_output(
@@ -41,12 +41,12 @@ def main():
             ).split()
             if len(state) != 3 or state[0] != "exited" or state[1] not in allowed or state[2] != "false":
                 raise RuntimeError(f"{service} did not stop gracefully: {state}")
-        run("up", "-d", "--wait", "--wait-timeout", "90", "floci-gws", "floci-gcp", timeout=120)
+        run("up", "-d", "--wait", "--wait-timeout", "90", "gws-floci", "floci-gcp", timeout=120)
         stage("verify")
         stage("oidc-lookup")
         stage("queue")
-        run("kill", "floci-gws", "floci-gcp", timeout=30)
-        run("up", "-d", "--wait", "--wait-timeout", "90", "floci-gws", "floci-gcp", timeout=120)
+        run("kill", "gws-floci", "floci-gcp", timeout=30)
+        run("up", "-d", "--wait", "--wait-timeout", "90", "gws-floci", "floci-gcp", timeout=120)
         stage("replay")
         stage("finish")
         run("run", "--rm", "--use-aliases", "standalone-smoke", timeout=90)

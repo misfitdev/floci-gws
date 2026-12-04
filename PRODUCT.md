@@ -12,13 +12,13 @@ Application developers testing a Google Workspace integration locally or in CI a
 
 ## Product Purpose
 
-floci-gws emulates selected Google Workspace REST APIs for local development and integration testing. A developer should be able to check coverage, point their Workspace client at the emulator, and exercise the workflows their application depends on without using a live Workspace tenant for those local tests.
+gws-floci emulates selected Google Workspace REST APIs for local development and integration testing. A developer should be able to check coverage, point their Workspace client at the emulator, and exercise the workflows their application depends on without using a live Workspace tenant for those local tests.
 
 ## Positioning
 
-floci-gws is an unofficial, independently maintained open-source project with its own releases. It uses the Floci name with the lead maintainer’s support and extends the ecosystem with a Workspace emulator. Describe the relationship publicly as “A friend of Floci” and state that floci-gws is independent of the official Floci project.
+gws-floci is an unofficial, independently maintained open-source project with its own releases. It uses the Floci name with the lead maintainer’s support and extends the ecosystem with a Workspace emulator. Describe the relationship publicly as “A friend of Floci” and state that gws-floci is independent of the official Floci project.
 
-floci-gws serves documented Workspace API methods and models stateful workflows for a single test organization. It also provides a local OpenID Connect issuer for application sign-in and a separate configuration for testing service-account domain-wide delegation. Developers can run it on its own or alongside floci-gcp for applications that use both Workspace and Google Cloud APIs.
+gws-floci serves documented Workspace API methods and models stateful workflows for a single test organization. It also provides a local OpenID Connect issuer for application sign-in and a separate configuration for testing service-account domain-wide delegation. Developers can run it on its own or alongside floci-gcp for applications that use both Workspace and Google Cloud APIs.
 
 ## Operating Context
 

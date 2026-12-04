@@ -11,7 +11,7 @@ import uuid
 from compose_checks import disposable, exit_on_sigterm, images, published_port
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-AUDIENCE = "http://floci-gws:4590/token"
+AUDIENCE = "http://gws-floci:4590/token"
 
 
 def main():
@@ -20,11 +20,11 @@ def main():
         directory = pathlib.Path(temporary)
         override = directory / "ports.yaml"
         override.write_text("""services:
-  floci-gws:
+  gws-floci:
     ports: !override ["127.0.0.1::4590"]
 """)
         project = "fgws-dwd-" + uuid.uuid4().hex[:12]
-        image_env, tags = images(project, "floci-gws")
+        image_env, tags = images(project, "gws-floci")
         env = os.environ | image_env | {
             "FLOCI_GWS_AUTH_MODE": "enforcing",
             "FLOCI_GWS_DWD_TOKEN_URL": AUDIENCE,
@@ -42,7 +42,7 @@ def main():
             subprocess.run(compose + list(args), cwd=ROOT, env=env, check=True, timeout=timeout)
 
         def stage(name):
-            port = published_port(compose + ["port", "floci-gws", "4590"], ROOT, env)
+            port = published_port(compose + ["port", "gws-floci", "4590"], ROOT, env)
             result = subprocess.run(
                 ["go", "test", "./internal/server", "-run", "^TestDWDStandaloneContainer$", "-count=1", "-json"],
                 cwd=ROOT, env=env | {
@@ -58,10 +58,10 @@ def main():
                 raise RuntimeError(f"DWD stage {name} did not run TestDWDStandaloneContainer")
 
         with disposable(compose, env, ROOT, tags):
-            run("up", "-d", "--build", "--wait", "--wait-timeout", "90", "floci-gws", timeout=600)
+            run("up", "-d", "--build", "--wait", "--wait-timeout", "90", "gws-floci", timeout=600)
             stage("seed")
-            run("kill", "floci-gws", timeout=30)
-            run("up", "-d", "--no-build", "--wait", "--wait-timeout", "90", "floci-gws")
+            run("kill", "gws-floci", timeout=30)
+            run("up", "-d", "--no-build", "--wait", "--wait-timeout", "90", "gws-floci")
             stage("restart")
     print("PASS: standalone Workspace DWD grant, official SDK write/read, forced restart, expiry on restart, and revocation")
 

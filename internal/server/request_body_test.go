@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/misfitdev/floci-gws/internal/dwd"
-	"github.com/misfitdev/floci-gws/internal/server"
+	"github.com/misfitdev/gws-floci/internal/dwd"
+	"github.com/misfitdev/gws-floci/internal/server"
 	directory "google.golang.org/api/admin/directory/v1"
 )
 

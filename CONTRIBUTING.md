@@ -1,4 +1,4 @@
-# Contributing to floci-gws
+# Contributing to gws-floci
 
 Use the [README](README.md) to start the emulator and find the service support matrices. Check the [implementation plan](docs/PLAN.md) when proposing an expansion of scope.
 
@@ -122,4 +122,4 @@ New behavior needs tests that validate observable results. Use the official SDK 
 
 Do not file public issues containing vulnerabilities, tokens, or real customer data. Use the repository's private vulnerability reporting channel when available, or contact the repository owner privately. Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Acceptance, merge and release checks are owned by this repository. Run `python3 scripts/e2e` for the official-client container scenario and follow [the manual curl guide](docs/E2E_MANUAL.md) for the human equivalent. Downstream application tests belong to their repositories and are not a dependency of floci-gws validation.
+Acceptance, merge and release checks are owned by this repository. Run `python3 scripts/e2e` for the official-client container scenario and follow [the manual curl guide](docs/E2E_MANUAL.md) for the human equivalent. Downstream application tests belong to their repositories and are not a dependency of gws-floci validation.

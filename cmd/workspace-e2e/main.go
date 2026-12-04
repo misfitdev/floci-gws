@@ -128,7 +128,7 @@ func connect(ctx context.Context) (*scenario, error) {
 	gcp := strings.TrimRight(os.Getenv("FLOCI_GCP_ENDPOINT"), "/") + "/"
 	for _, endpoint := range []string{base, gcp} {
 		u, e := url.Parse(endpoint)
-		if e != nil || u.Scheme != "http" || !(u.Hostname() == "floci-gws" || u.Hostname() == "workspace.test" || u.Hostname() == "floci-gcp" || u.Hostname() == "127.0.0.1" || u.Hostname() == "localhost") {
+		if e != nil || u.Scheme != "http" || !(u.Hostname() == "gws-floci" || u.Hostname() == "workspace.test" || u.Hostname() == "floci-gcp" || u.Hostname() == "127.0.0.1" || u.Hostname() == "localhost") {
 			return nil, fmt.Errorf("E2E requires explicit local HTTP endpoints: %q", endpoint)
 		}
 	}

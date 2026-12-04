@@ -24,7 +24,7 @@ import (
 	"modernc.org/sqlite"
 	sqlite3 "modernc.org/sqlite/lib"
 
-	"github.com/misfitdev/floci-gws/internal/callback"
+	"github.com/misfitdev/gws-floci/internal/callback"
 )
 
 type pendingNotice struct {

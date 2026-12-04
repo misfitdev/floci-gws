@@ -16,8 +16,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/misfitdev/floci-gws/internal/callback"
-	"github.com/misfitdev/floci-gws/internal/responsefields"
+	"github.com/misfitdev/gws-floci/internal/callback"
+	"github.com/misfitdev/gws-floci/internal/responsefields"
 )
 
 type object = map[string]any

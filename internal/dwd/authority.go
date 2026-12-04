@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/misfitdev/floci-gws/internal/callback"
+	"github.com/misfitdev/gws-floci/internal/callback"
 )
 
 const (

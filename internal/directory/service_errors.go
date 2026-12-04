@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"slices"
 
-	"github.com/misfitdev/floci-gws/internal/responsefields"
+	"github.com/misfitdev/gws-floci/internal/responsefields"
 )
 
 func unsupported(text string) error {

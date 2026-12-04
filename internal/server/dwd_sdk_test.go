@@ -20,9 +20,9 @@ import (
 	"time"
 
 	"github.com/coreos/go-oidc/v3/oidc"
-	"github.com/misfitdev/floci-gws/internal/dwd"
-	oidcserver "github.com/misfitdev/floci-gws/internal/oidc"
-	"github.com/misfitdev/floci-gws/internal/server"
+	"github.com/misfitdev/gws-floci/internal/dwd"
+	oidcserver "github.com/misfitdev/gws-floci/internal/oidc"
+	"github.com/misfitdev/gws-floci/internal/server"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/jws"
 	"golang.org/x/oauth2/jwt"

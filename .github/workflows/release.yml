@@ -58,11 +58,11 @@ jobs:
           GOOS: darwin
           GOARCH: arm64
         run: |
-          package_dir=$(mktemp -d "$RUNNER_TEMP/floci-gws-macos.XXXXXX")
-          archive="$RUNNER_TEMP/floci-gws-darwin-arm64.tar.gz"
-          go build -trimpath -ldflags='-s -w' -o "$package_dir/floci-gws" ./cmd/floci-gws
+          package_dir=$(mktemp -d "$RUNNER_TEMP/gws-floci-macos.XXXXXX")
+          archive="$RUNNER_TEMP/gws-floci-darwin-arm64.tar.gz"
+          go build -trimpath -ldflags='-s -w' -o "$package_dir/gws-floci" ./cmd/gws-floci
           cp LICENSE "$package_dir/"
-          tar -czf "$archive" -C "$package_dir" floci-gws LICENSE
+          tar -czf "$archive" -C "$package_dir" gws-floci LICENSE
           echo "archive=$archive" >> "$GITHUB_OUTPUT"
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/misfitdev/floci-gws/internal/server"
+	"github.com/misfitdev/gws-floci/internal/server"
 	ci "google.golang.org/api/cloudidentity/v1"
 	"google.golang.org/api/option"
 )

@@ -1,5 +1,5 @@
 services:
-  floci-gws:
+  gws-floci:
     environment:
       FLOCI_GWS_STORAGE_MODE: sqlite
       FLOCI_GWS_DB_PATH: /state/workspace.db

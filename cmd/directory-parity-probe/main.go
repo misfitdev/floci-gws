@@ -19,7 +19,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/misfitdev/floci-gws/internal/probegroup"
+	"github.com/misfitdev/gws-floci/internal/probegroup"
 
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"

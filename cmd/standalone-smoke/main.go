@@ -1,4 +1,4 @@
-// standalone-smoke exercises milestone 1 against a running floci-gws container.
+// standalone-smoke exercises milestone 1 against a running gws-floci container.
 package main
 
 import (

@@ -16,8 +16,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/misfitdev/floci-gws/internal/dwd"
-	"github.com/misfitdev/floci-gws/internal/server"
+	"github.com/misfitdev/gws-floci/internal/dwd"
+	"github.com/misfitdev/gws-floci/internal/server"
 )
 
 func main() {

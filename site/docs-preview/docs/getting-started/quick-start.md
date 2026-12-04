@@ -1,6 +1,6 @@
 # Quick Start
 
-Run floci-gws in Docker Compose and point your Workspace client at the local emulator. You'll need Docker with Compose and a checkout of [floci-gws](https://github.com/misfitdev/floci-gws).
+Run gws-floci in Docker Compose and point your Workspace client at the local emulator. You'll need Docker with Compose and a checkout of [gws-floci](https://github.com/misfitdev/gws-floci).
 
 On an Apple Silicon Mac, you can also [verify and run the native release binary](../reference/release.md#verify-and-run-on-apple-silicon).
 
@@ -10,7 +10,7 @@ From the repository root, build and start the emulator:
 
 ```bash
 docker compose up -d --build --wait \
-  floci-gws
+  gws-floci
 ```
 
 This starts a single test organization, `example.test`, with local test authentication and in-memory state.
@@ -33,7 +33,7 @@ Configure each Workspace SDK client with an explicit emulator endpoint. Check th
 | Where your application runs | Workspace endpoint |
 | --- | --- |
 | On your host | `http://127.0.0.1:4590/` |
-| On the same Compose network | `http://floci-gws:4590/` |
+| On the same Compose network | `http://gws-floci:4590/` |
 
 Local test authentication is for testing Workspace API calls. For application sign-in or delegated service-account access, follow the [authentication mode guide](../configuration/authentication.md).
 
@@ -44,7 +44,7 @@ Use the Compose override to keep state in SQLite:
 ```bash
 docker compose -f docker-compose.yml \
   -f docker/compose.persistence.yaml \
-  up -d --build --wait floci-gws
+  up -d --build --wait gws-floci
 ```
 
 The database and its journal live in a named volume under `/state`. Keep that volume to retain state across restarts. See [Persistent state](../reference/persistence.md) for recovery and storage limits.

@@ -1,4 +1,4 @@
-module github.com/misfitdev/floci-gws
+module github.com/misfitdev/gws-floci
 
 go 1.27.4
 

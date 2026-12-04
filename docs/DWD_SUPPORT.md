@@ -1,6 +1,6 @@
 # Workspace domain-wide delegation
 
-Set `FLOCI_GWS_AUTH_MODE=enforcing` to exercise service-account delegation against floci-gws. The default Compose configuration uses `local` mode. The enforcing issuer and grants belong to floci-gws and run without floci-gcp. The issuer models one Workspace organization using disposable users and test service accounts.
+Set `FLOCI_GWS_AUTH_MODE=enforcing` to exercise service-account delegation against gws-floci. The default Compose configuration uses `local` mode. The enforcing issuer and grants belong to gws-floci and run without floci-gcp. The issuer models one Workspace organization using disposable users and test service accounts.
 
 ## Start a standalone instance
 
@@ -11,7 +11,7 @@ export FLOCI_GWS_DWD_ADMIN_TOKEN="$(openssl rand -hex 32)"
 just dev
 ```
 
-Set the token URL to the exact audience your app puts in its JWT, including the port and `/token` path. Most clients default the audience to the URL they call. In Docker-only use, both can be `http://floci-gws:4590/token`. The admin token is a separate credential for emulator control operations. Use at least 24 non-whitespace characters. Compose publishes Workspace to host loopback. Keep fixture routes and local signing credentials on trusted test networks.
+Set the token URL to the exact audience your app puts in its JWT, including the port and `/token` path. Most clients default the audience to the URL they call. In Docker-only use, both can be `http://gws-floci:4590/token`. The admin token is a separate credential for emulator control operations. Use at least 24 non-whitespace characters. Compose publishes Workspace to host loopback. Keep fixture routes and local signing credentials on trusted test networks.
 
 The admin token goes in `Authorization: Bearer <admin token>` for the control routes below. It cannot call a Workspace API.
 
@@ -43,7 +43,7 @@ jq -n --rawfile key "$key_dir/public.pem" '{
   -H 'Content-Type: application/json' --data-binary @-
 ```
 
-The numeric path ID models the service account's OAuth client ID. Each service-account email maps to one client ID. The grant trusts a PKIX PEM RSA public key. Set `key_id` if the JWT client includes a `kid` header. The private key stays with the calling app. It is never sent to floci-gws.
+The numeric path ID models the service account's OAuth client ID. Each service-account email maps to one client ID. The grant trusts a PKIX PEM RSA public key. Set `key_id` if the JWT client includes a `kid` header. The private key stays with the calling app. It is never sent to gws-floci.
 
 Use a standard service-account client such as Go's `golang.org/x/oauth2/jwt.Config`. Set `Email` to the granted service account, `PrivateKey` to its test key, `Subject` to the Workspace user's primary email, `Scopes` to the requested scopes, and `TokenURL` to `FLOCI_GWS_DWD_TOKEN_URL`. Supply the resulting token source and the emulator endpoint to the Google Workspace API client. Keep OIDC sign-in credentials and floci-gcp credentials separate. With both OIDC and DWD enabled, `POST /token` selects the flow by `grant_type`.
 
@@ -51,7 +51,7 @@ Use a standard service-account client such as Go's `golang.org/x/oauth2/jwt.Conf
 
 The token endpoint accepts form-encoded `urn:ietf:params:oauth:grant-type:jwt-bearer`. It verifies the RS256 signature with the grant's key, checks the registered service account and the local audience, and requires a valid `iat`, `exp`, and `sub`. Assertions may span at most one hour, with up to 30 seconds of future skew on `iat`. If present, `nbf` must have elapsed. The requested scopes must be supported and granted. The subject must be an active, non-guest Directory user in the configured organization. The exchange uses the primary email rather than an alias or Directory ID.
 
-The response contains an opaque bearer and its one-hour lifetime. On each request floci-gws verifies the bearer from its issuing process, resolves the current subject by immutable Directory ID, confirms the subject is still active and has the same primary address, and checks the current role and the token's scopes. A revoked or materially changed grant invalidates all its outstanding tokens. Repeating an equivalent grant PUT leaves the tokens usable. Access tokens live only in memory. A restart clears them, while SQLite preserves grants independently of the portable Workspace snapshot. Memory mode clears grants too.
+The response contains an opaque bearer and its one-hour lifetime. On each request gws-floci verifies the bearer from its issuing process, resolves the current subject by immutable Directory ID, confirms the subject is still active and has the same primary address, and checks the current role and the token's scopes. A revoked or materially changed grant invalidates all its outstanding tokens. Repeating an equivalent grant PUT leaves the tokens usable. Access tokens live only in memory. A restart clears them, while SQLite preserves grants independently of the portable Workspace snapshot. Memory mode clears grants too.
 
 The emulator caps active tokens at 512 per grant and 4,096 total. Exchanging the same signed assertion again returns the bearer it already produced, with the remaining lifetime, so replays do not consume the grant's token quota. Once that bearer has less than a minute left, a replay issues a new bearer and the old one stays valid until it expires, so both count toward the quota; if the quota is full, the replay returns the old bearer when at least one full second remains. After revocation, a material grant change, a subject change, or expiry, the same assertion is treated as new. Suspending, archiving, or deleting the subject, or changing its primary email, invalidates every bearer issued to it. Reactivating the subject or restoring the address does not revive them; exchange a new assertion. A committed `POST /_floci/state` import also invalidates every outstanding bearer. An import that fails and rolls back leaves earlier credentials valid. When memory rollback is disabled, an import that remains applied after a failure still invalidates earlier bearers. Live Google behavior for assertion reuse and for tokens across reactivation remains unverified.
 
@@ -89,7 +89,7 @@ Scope strings in this table have the prefix `https://www.googleapis.com/auth/`. 
 | Sheets v4 REST | Spreadsheet get and values get | `spreadsheets`, `spreadsheets.readonly` | Active user |
 | Sheets v4 REST | Spreadsheet create/batchUpdate and values update/clear | `spreadsheets` | Active user |
 
-The policy uses each REST method's discovery scopes as a starting point. It omits `cloud-platform` alternatives and Google Drive-derived Sheets scopes, since the emulator does not model GCP IAM, Drive permissions, or per-file consent. The local token verifier trusts its own issued bearer records. A future issuer integration must supply a verified client ID, immutable Workspace subject, granted scopes, and expiration, then apply the same floci-gws method and privilege policy. The current floci-gcp bearer and the M5 OIDC token have separate trust boundaries.
+The policy uses each REST method's discovery scopes as a starting point. It omits `cloud-platform` alternatives and Google Drive-derived Sheets scopes, since the emulator does not model GCP IAM, Drive permissions, or per-file consent. The local token verifier trusts its own issued bearer records. A future issuer integration must supply a verified client ID, immutable Workspace subject, granted scopes, and expiration, then apply the same gws-floci method and privilege policy. The current floci-gcp bearer and the M5 OIDC token have separate trust boundaries.
 
 Sources include the [Google service-account JWT bearer guide](https://developers.google.com/identity/protocols/oauth2/service-account), [Directory v1](https://www.googleapis.com/discovery/v1/apis/admin/directory_v1/rest), [Groups Settings v1](https://www.googleapis.com/discovery/v1/apis/groupssettings/v1/rest), [Reports v1](https://www.googleapis.com/discovery/v1/apis/admin/reports_v1/rest), [Data Transfer v1](https://www.googleapis.com/discovery/v1/apis/admin/datatransfer_v1/rest), [Cloud Identity v1](https://cloudidentity.googleapis.com/$discovery/rest?version=v1), and [Sheets v4](https://sheets.googleapis.com/$discovery/rest?version=v4) discovery documents. No live Google Workspace tenant was used for verification.
 
