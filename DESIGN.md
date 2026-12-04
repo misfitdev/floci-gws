@@ -203,7 +203,7 @@ Flat rectangular cards share square edges and thin borders. Each pairs a purple 
 
 Use the supplied [stamped SVG](site/assets/gws-floci.svg) as the gws-floci mark. The homepage header and footer logos link to gws-floci Home. The footer’s All Products link leads to Floci.
 
-The homepage and docs Home share a raised, muted-blue “A friend of Floci” note near the top of the content. The note has a keyboard-accessible Dismiss button, and dismissal is shared across both pages through browser storage. Docs Home also states the project’s unofficial status in its introduction, and the README uses a permanent GitHub callout. [Notice styles](site/assets/affiliation.css) · [Notice behavior](site/assets/affiliation.js)
+The homepage and docs Home share a raised, muted-blue “A friend of Floci” note that slides down to the center of the viewport over the page. Dismiss tips the note and drops it past the bottom edge. With reduced motion, the note appears and closes immediately. The note has a keyboard-accessible Dismiss button, and dismissal is shared across both pages through browser storage. Docs Home also states the project’s unofficial status in its introduction, and the README uses a permanent GitHub callout. [Notice styles](site/assets/affiliation.css) · [Notice behavior](site/assets/affiliation.js)
 
 ### Why and closing
 
