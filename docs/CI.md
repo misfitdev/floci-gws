@@ -49,6 +49,6 @@ go run golang.org/x/vuln/cmd/govulncheck@v1.3.0 ./...
 
 The [standalone verification guide](STANDALONE_VERIFICATION.md) covers the host and app-container smoke checks. The hosted container job also runs `python3 scripts/sqlite-restart-e2e`, which kills a disposable SQLite-backed container and reads the group back by its returned ID, then runs `python3 scripts/dwd-e2e` to verify delegated authorization, grant durability, and token behavior after restart. [DWD verification](DWD_SUPPORT.md#verification)
 
-Run `python3 scripts/e2e` for the [joint SDK check](JOINT_VERIFICATION.md). It starts an isolated floci-gws and floci-gcp stack, verifies Workspace readback, and tests clean and forced restarts. The same hosted job runs a separate [Chromium check](OIDC_SUPPORT.md#verification) for the application sign-in and Pub/Sub flow. Both use a digest-pinned floci-gcp image.
+Run `python3 scripts/e2e` for the [joint SDK check](JOINT_VERIFICATION.md). It starts an isolated gws-floci and floci-gcp stack, verifies Workspace readback, and tests clean and forced restarts. The same hosted job runs a separate [Chromium check](OIDC_SUPPORT.md#verification) for the application sign-in and Pub/Sub flow. Both use a digest-pinned floci-gcp image.
 
 Use the workflow result for the commit being reviewed to verify hosted CI. The [release guide](RELEASE.md) covers the separate Release and GitHub Pages workflows.

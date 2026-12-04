@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/misfitdev/floci-gws/internal/oidc"
+	"github.com/misfitdev/gws-floci/internal/oidc"
 )
 
 func (d *Directory) OIDCDomain() string {

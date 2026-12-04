@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/misfitdev/floci-gws/internal/responsefields"
+	"github.com/misfitdev/gws-floci/internal/responsefields"
 )
 
 func (d *Directory) batchUpdateSpreadsheet(r *http.Request, id string) (any, int, error) {

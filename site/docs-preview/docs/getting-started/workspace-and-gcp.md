@@ -9,7 +9,7 @@ just joint
 | Where your application runs | Workspace endpoint | Google Cloud endpoint |
 | --- | --- | --- |
 | On your host | `http://127.0.0.1:4590/` | `http://127.0.0.1:4588/` |
-| On the same Compose network | `http://floci-gws:4590/` | `http://floci-gcp:4588/` |
+| On the same Compose network | `http://gws-floci:4590/` | `http://floci-gcp:4588/` |
 
 The joint stack keeps state by default. To use in-memory state, set `FLOCI_DEV_PERSISTENCE=off` for startup and reuse it for the matching stop, status, and log commands.
 

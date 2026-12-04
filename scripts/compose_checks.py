@@ -25,7 +25,7 @@ def published_port(command, root, env):
 def images(project, *services):
     tags = {service: f"{project}/{service}:test" for service in services}
     variables = {
-        "floci-gws": "FLOCI_GWS_IMAGE",
+        "gws-floci": "FLOCI_GWS_IMAGE",
         "workspace-e2e": "FLOCI_GWS_E2E_IMAGE",
         "standalone-smoke": "FLOCI_GWS_SMOKE_IMAGE",
     }

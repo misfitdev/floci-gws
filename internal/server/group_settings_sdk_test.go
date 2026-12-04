@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/misfitdev/floci-gws/internal/server"
+	"github.com/misfitdev/gws-floci/internal/server"
 	directory "google.golang.org/api/admin/directory/v1"
 	"google.golang.org/api/googleapi"
 	"google.golang.org/api/groupssettings/v1"

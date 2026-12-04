@@ -2,7 +2,7 @@
 
 Set `FLOCI_GWS_STORAGE_MODE=sqlite` and `FLOCI_GWS_DB_PATH` to a file in a writable directory. The default `memory` mode remains available for isolated tests. The SQLite driver is pure Go and works in the static, non-root container.
 
-For a local container with a named state volume, run `docker compose -f docker-compose.yml -f docker/compose.persistence.yaml up --build floci-gws`. The state file and SQLite journal files live under `/state`, which is writable by UID/GID 65532. Keep the volume between restarts; removing the volume removes state.
+For a local container with a named state volume, run `docker compose -f docker-compose.yml -f docker/compose.persistence.yaml up --build gws-floci`. The state file and SQLite journal files live under `/state`, which is writable by UID/GID 65532. Keep the volume between restarts; removing the volume removes state.
 
 The database has a versioned schema. The current schema stores one configured Workspace organization and rejects a different organization on reopen. A successful mutation writes Directory, Settings, ownership, transfer, Sheets, audit, channel, and pending-notice state in one SQLite transaction before returning a response. A failed database write rolls back the in-memory mutation. The pending-notice worker retries failed callbacks after restart; callbacks may be delivered more than once if the process ends after delivery and before acknowledgement is recorded.
 

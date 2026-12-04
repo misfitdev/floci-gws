@@ -65,7 +65,7 @@ if [[ -n "${FLOCI_DEV_PROJECT:-}" ]]; then
   fi
   project="$FLOCI_DEV_PROJECT-$project"
 fi
-export FLOCI_GWS_IMAGE="${FLOCI_GWS_IMAGE:-$project/floci-gws:dev}"
+export FLOCI_GWS_IMAGE="${FLOCI_GWS_IMAGE:-$project/gws-floci:dev}"
 export FLOCI_GWS_E2E_IMAGE="${FLOCI_GWS_E2E_IMAGE:-$project/workspace-e2e:dev}"
 export FLOCI_GWS_SMOKE_IMAGE="${FLOCI_GWS_SMOKE_IMAGE:-$project/standalone-smoke:dev}"
 exec docker compose -p "$project" "${files[@]}" "$@"

@@ -28,11 +28,11 @@ def main():
     with tempfile.TemporaryDirectory(prefix="fgws-sqlite-") as temporary:
         override = pathlib.Path(temporary) / "ports.yaml"
         override.write_text("""services:
-  floci-gws:
+  gws-floci:
     ports: !override ["127.0.0.1::4590"]
 """)
         project = "fgws-sqlite-" + uuid.uuid4().hex[:12]
-        image_env, tags = images(project, "floci-gws")
+        image_env, tags = images(project, "gws-floci")
         env = os.environ | image_env | {
             "FLOCI_GWS_AUTH_MODE": "local",
             "FLOCI_GWS_DWD_TOKEN_URL": "",
@@ -47,13 +47,13 @@ def main():
             subprocess.run(compose + list(args), cwd=ROOT, env=env, check=True, timeout=timeout)
 
         def base():
-            return "http://127.0.0.1:" + published_port(compose + ["port", "floci-gws", "4590"], ROOT, env)
+            return "http://127.0.0.1:" + published_port(compose + ["port", "gws-floci", "4590"], ROOT, env)
 
         with disposable(compose, env, ROOT, tags):
-            run("up", "-d", "--build", "--wait", "--wait-timeout", "120", "floci-gws", timeout=600)
+            run("up", "-d", "--build", "--wait", "--wait-timeout", "120", "gws-floci", timeout=600)
             created = request("POST", base() + "/admin/directory/v1/groups", {"email": GROUP, "name": "Persistent"})
-            run("kill", "floci-gws", timeout=30)
-            run("up", "-d", "--no-build", "--wait", "--wait-timeout", "120", "floci-gws", timeout=180)
+            run("kill", "gws-floci", timeout=30)
+            run("up", "-d", "--no-build", "--wait", "--wait-timeout", "120", "gws-floci", timeout=180)
             read = request("GET", base() + "/admin/directory/v1/groups/" + urllib.parse.quote(created["id"], safe=""))
             if read.get("id") != created["id"] or read.get("email") != GROUP:
                 raise RuntimeError(f"group after forced restart: {read}")

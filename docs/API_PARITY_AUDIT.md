@@ -50,7 +50,7 @@ go test -race -count=1 ./...
 go test ./cmd/... -run '^TestOfficial.*RecordedLive' -count=1 -v
 go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 .github/workflows/ci.yml
 go run golang.org/x/vuln/cmd/govulncheck@v1.3.0 ./...
-docker build -f docker/Dockerfile -t floci-gws:local .
+docker build -f docker/Dockerfile -t gws-floci:local .
 ```
 
 All above checks passed locally during this audit. The vulnerability scan found no reachable vulnerabilities and reported three advisories in required modules whose vulnerable packages/symbols were not imported/called. Fuzzing completed approximately 1.19 million selector executions and 396 thousand A1 parser executions without failure. See [standalone verification](STANDALONE_VERIFICATION.md) and [persistence](PERSISTENCE.md) for the container setup. Remote CI results are recorded on the pull request for its tested commit; these local results alone do not establish a CI pass. An external CodeRabbit review was unavailable because the CLI's provider identity could not be verified.

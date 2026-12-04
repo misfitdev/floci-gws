@@ -1,6 +1,6 @@
 # Local Google OIDC sign-in support
 
-floci-gws can serve an opt-in, Google-shaped OIDC issuer so a relying party can exercise local sign-in against modeled Workspace Directory users. The account picker selects a test identity without a password. Keep the issuer, Directory fixture endpoints, and demo client on trusted local development networks.
+gws-floci can serve an opt-in, Google-shaped OIDC issuer so a relying party can exercise local sign-in against modeled Workspace Directory users. The account picker selects a test identity without a password. Keep the issuer, Directory fixture endpoints, and demo client on trusted local development networks.
 
 ## Endpoints
 
@@ -22,7 +22,7 @@ Discovery and paths follow [Google's OpenID Provider configuration](https://acco
 - Set `FLOCI_GWS_OIDC_CLIENTS` to a JSON array of objects with `client_id`, `client_secret`, and `redirect_uris`. The local registration endpoint accepts a single object with the same fields and requires the emulator admin credential when Workspace enforcement is enabled. Use test-only secrets. Environment registration takes precedence if a fixture client shares the same ID.
 - Callback URIs must match exactly. HTTP callbacks are permitted on loopback and the hosts listed in `FLOCI_GWS_HTTP_CALLBACK_HOSTS`. The current callback policy also applies to previously registered clients. Removing a host makes that URI unusable on the next launch. Fragments and preexisting `code`, `error`, and `state` query parameters are rejected.
 - Seed active Directory users in `FLOCI_GWS_DOMAIN` using the Directory API or the standard Workspace state fixtures. Suspended, archived, deleted, and guest accounts are excluded. Use `sub` as the account identifier and verify the `hd` claim if your application restricts Workspace domains.
-- Apps using a hard-coded Google issuer must allow a separate local provider configuration. For an app running on the host alongside `just joint`, use `http://127.0.0.1:4590` by default. For a browser on the host and an app in Docker, use a name that resolves to the published listener on the host and to the floci-gws network alias in Docker. One option is `workspace.test` with a host entry for `127.0.0.1`, a Docker network alias on floci-gws, and port 4590 on both sides. Use that exact issuer string in the application's discovery configuration.
+- Apps using a hard-coded Google issuer must allow a separate local provider configuration. For an app running on the host alongside `just joint`, use `http://127.0.0.1:4590` by default. For a browser on the host and an app in Docker, use a name that resolves to the published listener on the host and to the gws-floci network alias in Docker. One option is `workspace.test` with a host entry for `127.0.0.1`, a Docker network alias on gws-floci, and port 4590 on both sides. Use that exact issuer string in the application's discovery configuration.
 
 ### Parameters and claims
 

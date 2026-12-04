@@ -1,32 +1,34 @@
-# floci-gws
+# gws-floci
 
 > [!NOTE]
-> **A friend of Floci.** floci-gws is an independent open-source project with its own maintainers and releases, separate from the official Floci project.
+> **A friend of Floci.** [Floci](https://floci.io/) is an ecosystem of cloud service emulators for local development. gws-floci is an independently maintained Google Workspace emulator. It runs standalone and was designed to work with [floci-gcp](https://github.com/floci-io/floci-gcp), so applications that use both Google Workspace and Google Cloud can develop and test against both locally.
 
-floci-gws is a Google Workspace emulator for local development and integration testing. Use it to test Workspace API calls, Google-style sign-in, or delegated service-account access. Run it on its own or beside [floci-gcp](https://github.com/floci-io/floci-gcp) to test an application that uses Workspace and GCP together.
+Use gws-floci to test Workspace API calls, application sign-in, and delegated service-account access.
+
+For questions about Workspace emulation or running the two emulators together, use [gws-floci Issues](https://github.com/misfitdev/gws-floci/issues). For Google Cloud emulation, use [floci-gcp Issues](https://github.com/floci-io/floci-gcp/issues).
 
 ## Start the emulator
 
 From this checkout, with Docker and Compose installed:
 
 ```sh
-docker compose up -d --build --wait floci-gws
+docker compose up -d --build --wait gws-floci
 curl --fail http://127.0.0.1:4590/healthz
 ```
 
-This starts a single Workspace organization, `example.test`, with in-memory state and local test authentication. The published endpoint is `http://127.0.0.1:4590/`. On the Compose network, use `http://floci-gws:4590/`. Configure each Workspace client with an explicit endpoint. Use `docker compose down` when you finish.
+This starts a single Workspace organization, `example.test`, with in-memory state and local test authentication. The published endpoint is `http://127.0.0.1:4590/`. On the Compose network, use `http://gws-floci:4590/`. Configure each Workspace client with an explicit endpoint. Use `docker compose down` when you finish.
 
 To keep Workspace state across restarts, use the persistence override:
 
 ```sh
-docker compose -f docker-compose.yml -f docker/compose.persistence.yaml up -d --build --wait floci-gws
+docker compose -f docker-compose.yml -f docker/compose.persistence.yaml up -d --build --wait gws-floci
 ```
 
 The SQLite database and journal live in a named volume under `/state`. Keep that volume to retain state. The Compose image runs as a fixed non-root user with a read-only root filesystem, dropped capabilities, and privilege escalation disabled. [Persistence and recovery](docs/PERSISTENCE.md) · [Container security](docs/CONTAINER_SECURITY.md)
 
 ## Run Workspace and GCP side by side
 
-Install [just](https://just.systems) and run `just joint`. Workspace defaults to `http://127.0.0.1:4590/` and GCP to `http://127.0.0.1:4588/`. For a container on the same Compose network, use `http://floci-gws:4590/` and `http://floci-gcp:4588/`.
+Install [just](https://just.systems) and run `just joint`. Workspace defaults to `http://127.0.0.1:4590/` and GCP to `http://127.0.0.1:4588/`. For a container on the same Compose network, use `http://gws-floci:4590/` and `http://floci-gcp:4588/`.
 
 Use `just dev` for Workspace alone. Both commands keep state by default. Set `FLOCI_DEV_PERSISTENCE=off` for an in-memory stack and reuse that setting with the corresponding stop, status, or log command. Compose projects are separate by checkout and persistence mode. The stop commands retain named volumes.
 
@@ -69,7 +71,7 @@ The service guides list supported methods and limits. Use the [API compatibility
 
 ## Releases
 
-See [GitHub Releases](https://github.com/misfitdev/floci-gws/releases) for Linux container images and the native Apple Silicon macOS archive, available starting with v0.2.0. The release guide shows how to verify and run the [macOS binary](docs/RELEASE.md#verify-and-run-on-apple-silicon) or [container image](docs/RELEASE.md#verify-and-run-an-image).
+See [GitHub Releases](https://github.com/misfitdev/gws-floci/releases) for Linux container images and the native Apple Silicon macOS archive, available starting with v0.1.0. The release guide shows how to verify and run the [macOS binary](docs/RELEASE.md#verify-and-run-on-apple-silicon) or [container image](docs/RELEASE.md#verify-and-run-an-image).
 
 ## Verify or contribute
 

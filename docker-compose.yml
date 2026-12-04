@@ -1,10 +1,10 @@
 services:
-  floci-gws:
+  gws-floci:
     build:
       context: .
       dockerfile: docker/Dockerfile
       target: runtime
-    image: ${FLOCI_GWS_IMAGE:-floci-gws:local}
+    image: ${FLOCI_GWS_IMAGE:-gws-floci:local}
     environment:
       FLOCI_GWS_AUTH_MODE: ${FLOCI_GWS_AUTH_MODE:-local}
       FLOCI_GWS_DWD_TOKEN_URL: ${FLOCI_GWS_DWD_TOKEN_URL:-}
@@ -32,13 +32,13 @@ services:
       context: .
       dockerfile: docker/Dockerfile
       target: smoke
-    image: ${FLOCI_GWS_SMOKE_IMAGE:-floci-gws-smoke:local}
+    image: ${FLOCI_GWS_SMOKE_IMAGE:-gws-floci-smoke:local}
     environment:
-      FLOCI_GWS_ENDPOINT: http://floci-gws:4590/
+      FLOCI_GWS_ENDPOINT: http://gws-floci:4590/
       FLOCI_GWS_DOMAIN: example.test
       FLOCI_GWS_CALLBACK_HOST: standalone-smoke
     depends_on:
-      floci-gws:
+      gws-floci:
         condition: service_healthy
     read_only: true
     cap_drop:

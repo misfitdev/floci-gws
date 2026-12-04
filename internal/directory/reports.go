@@ -18,7 +18,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/misfitdev/floci-gws/internal/callback"
+	"github.com/misfitdev/gws-floci/internal/callback"
 )
 
 type auditRecord struct {

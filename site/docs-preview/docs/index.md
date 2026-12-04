@@ -1,22 +1,24 @@
-# floci-gws
+# gws-floci
 
 <div>
   <floci-affiliation-notice class="affiliation-notice" role="note" aria-label="Project affiliation">
     <strong>A friend of Floci</strong>
     <button type="button" class="affiliation-dismiss" hidden>Dismiss</button>
-    <p>floci-gws is an independent open-source project with its own maintainers and releases, separate from the official Floci project.</p>
+    <p>gws-floci is independently maintained.</p>
   </floci-affiliation-notice>
 </div>
 
 <p class="docs-home-logo">
-  <img src="assets/floci-gws.svg" alt="floci-gws, unofficial Floci project" width="500">
+  <img src="assets/gws-floci.svg" alt="gws-floci, unofficial Workspace emulator" width="500">
 </p>
 
 <p align="center"><em>Light, fluffy, and always free</em></p>
 
 ---
 
-floci-gws is an unofficial Floci project and a free, open-source Google Workspace emulator for local development and CI. Test Workspace API calls, application sign-in, and delegated service-account access against a local test organization.
+[Floci](https://floci.io/) is an ecosystem of cloud service emulators for local development. gws-floci is an independently maintained Google Workspace emulator. It runs standalone and was designed to work with [floci-gcp](https://github.com/floci-io/floci-gcp), so applications that use both Google Workspace and Google Cloud can develop and test against both locally.
+
+For questions about Workspace emulation or running the two emulators together, use [gws-floci Issues](https://github.com/misfitdev/gws-floci/issues). For Google Cloud emulation, use [floci-gcp Issues](https://github.com/floci-io/floci-gcp/issues).
 
 ## Supported capabilities
 
@@ -31,7 +33,7 @@ floci-gws is an unofficial Floci project and a free, open-source Google Workspac
 
 Each guide lists supported methods and their limits. See [Coverage and Evidence](reference/coverage.md) for what was verified and how.
 
-## Why floci-gws?
+## Why gws-floci?
 
 **Local test organization.** Run Workspace integration tests without a subscription or a verified domain.
 
@@ -43,11 +45,11 @@ Each guide lists supported methods and their limits. See [Coverage and Evidence]
 
 ## Quick Start
 
-Run these commands from a [repository checkout](https://github.com/misfitdev/floci-gws) with Docker Compose installed.
+Run these commands from a [repository checkout](https://github.com/misfitdev/gws-floci) with Docker Compose installed.
 
 ```bash
 docker compose up -d --build --wait \
-  floci-gws
+  gws-floci
 curl --fail http://127.0.0.1:4590/healthz
 ```
 

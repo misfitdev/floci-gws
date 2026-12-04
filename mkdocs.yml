@@ -1,8 +1,8 @@
-site_name: floci-gws
+site_name: gws-floci
 site_description: Google Workspace emulator for local development and integration testing
 site_url: !ENV [FLOCI_GWS_DOCS_URL, "http://127.0.0.1:18743/docs/"]
-repo_url: https://github.com/misfitdev/floci-gws
-repo_name: misfitdev/floci-gws
+repo_url: https://github.com/misfitdev/gws-floci
+repo_name: misfitdev/gws-floci
 edit_uri: ""
 docs_dir: site/docs-preview/docs
 site_dir: .site-build/docs
@@ -10,8 +10,8 @@ site_dir: .site-build/docs
 # Theme and Floci branding follow floci-io/floci-gcp's MkDocs configuration.
 theme:
   name: material
-  logo: assets/floci-gws.svg
-  favicon: assets/floci-gws.svg
+  logo: assets/gws-floci.svg
+  favicon: assets/gws-floci.svg
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default

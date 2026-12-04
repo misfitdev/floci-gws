@@ -1,4 +1,4 @@
-# Agent instructions for floci-gws
+# Agent instructions for gws-floci
 
 These rules apply to AI-assisted contributors. Human and agent contributors share the same development rules in [CONTRIBUTING.md](CONTRIBUTING.md); this file adds only what an agent must do differently. When the user's instructions conflict with these, follow the user and say which rule you departed from.
 

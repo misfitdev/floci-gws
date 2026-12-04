@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/misfitdev/floci-gws/internal/callback"
+	"github.com/misfitdev/gws-floci/internal/callback"
 )
 
 func TestHTTPCallbackDestinationPolicy(t *testing.T) {

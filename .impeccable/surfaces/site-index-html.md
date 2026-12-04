@@ -7,11 +7,11 @@ related_targets: ["site/style.css", "site/site.js"]
 
 # Static homepage
 
-**Audience and mode.** Persuade. The homepage helps application developers decide whether floci-gws covers the Workspace APIs they need for local development or CI.
+**Audience and mode.** Persuade. The homepage helps application developers decide whether gws-floci covers the Workspace APIs they need for local development or CI.
 
 ## Direction contract
 
-**Thesis.** Present an independent project with Floci’s cloud-page structure, typography, and controls. Use the stamped floci-gws wordmark in the header and footer. [Floci AWS reference](https://floci.io/aws/)
+**Thesis.** Present an independent project with Floci’s cloud-page structure, typography, and controls. Use the stamped gws-floci wordmark in the header and footer. [Floci AWS reference](https://floci.io/aws/)
 
 **Visual direction.** Follow the shared [CloudHero component](https://github.com/floci-io/floci-io.github.io/blob/HEAD/src/components/CloudHero.astro), using Sora 800 for the display heading and the actual Space Mono 700 face for the port. Use the long-label heading scale, Sora 700 for the primary action, Sora 600 for the secondary link, and Space Mono 400 for terminal commands. Keep the cool background, desktop nav treatment, mobile hamburger, and cloud-specific accent for the port and terminal.
 

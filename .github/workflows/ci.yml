@@ -227,8 +227,8 @@ jobs:
         run: docker compose up -d --build --wait --wait-timeout 120
       - name: Check in-container health and hardening
         run: |
-          container_id="$(docker compose ps -q floci-gws)"
-          docker exec "$container_id" /floci-gws --healthcheck
+          container_id="$(docker compose ps -q gws-floci)"
+          docker exec "$container_id" /gws-floci --healthcheck
           docker inspect "$container_id" | jq -e '
             .[0] |
             .Config.User == "65532:65532" and
@@ -245,7 +245,7 @@ jobs:
         run: docker compose --profile smoke run --rm --use-aliases standalone-smoke
       - name: Verify graceful shutdown
         run: |
-          container_id="$(docker compose ps -q floci-gws)"
+          container_id="$(docker compose ps -q gws-floci)"
           docker stop --timeout 12 "$container_id"
           test "$(docker inspect --format '{{.State.ExitCode}}' "$container_id")" = 0
       - name: Verify SQLite volume after forced stop
@@ -254,7 +254,7 @@ jobs:
         run: python3 scripts/dwd-e2e
       - name: Emulator logs on failure
         if: failure()
-        run: docker compose logs --no-color floci-gws
+        run: docker compose logs --no-color gws-floci
       - name: Remove standalone containers
         if: always()
         run: docker compose down --volumes --remove-orphans

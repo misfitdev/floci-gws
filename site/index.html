@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Run a Google Workspace emulator for local development and integration testing.">
-  <title>floci-gws | Google Workspace emulator</title>
+  <title>gws-floci | Google Workspace emulator</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="assets/affiliation.css">
   <script src="assets/thanks-parade.js" defer></script>
@@ -15,8 +15,8 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="site-navigation">
     <header class="site-header">
-      <a class="brand" href="./" aria-label="floci-gws home, unofficial Workspace emulator" title="Unofficial Workspace emulator">
-        <img class="gws-logo" src="assets/floci-gws.svg" width="128" height="38" alt="">
+      <a class="brand" href="./" aria-label="gws-floci home, unofficial Workspace emulator" title="Unofficial Workspace emulator">
+        <img class="gws-logo" src="assets/gws-floci.svg" width="128" height="38" alt="">
       </a>
       <button type="button" class="menu-toggle" aria-label="Toggle menu" aria-controls="ecosystem-menu" aria-expanded="false" hidden>
         <span></span><span></span><span></span>
@@ -35,7 +35,7 @@
           <a href="https://floci.io/labs/">Labs</a>
         </nav>
         <div class="nav-tools">
-          <a class="nav-button" href="https://github.com/floci-io" aria-label="Floci on GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+          <a class="nav-button" href="https://github.com/__GITHUB_REPOSITORY__" aria-label="gws-floci on GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
           <button type="button" class="nav-button theme-toggle" aria-label="Dark theme" aria-pressed="false" hidden><svg class="sun-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="moon-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
         </div>
       </div>
@@ -56,7 +56,7 @@
       <floci-affiliation-notice class="affiliation-notice" role="note" aria-label="Project affiliation">
         <strong>A friend of Floci</strong>
         <button type="button" class="affiliation-dismiss" hidden>Dismiss</button>
-        <p>floci-gws is an independent open-source project with its own maintainers and releases, separate from the official Floci project.</p>
+        <p><a href="https://floci.io/">Floci</a> is an ecosystem of cloud service emulators for local development. gws-floci is an independently maintained Google Workspace emulator. It runs standalone and was designed to work with <a href="https://github.com/floci-io/floci-gcp">floci-gcp</a>, so applications that use both Google Workspace and Google Cloud can develop and test against both locally.</p>
       </floci-affiliation-notice>
     </div>
     <section class="hero content" aria-labelledby="page-title">
@@ -65,20 +65,20 @@
         <p>Run Google Workspace integration tests locally or in CI. Browse supported API methods, test application sign-in, and exercise service-account delegation.</p>
         <div class="hero-actions">
           <a class="primary-button" href="#quickstart">Get started</a>
-          <a class="text-action" href="https://github.com/__GITHUB_REPOSITORY__">floci-gws on GitHub</a>
+          <a class="text-action" href="https://github.com/__GITHUB_REPOSITORY__">gws-floci on GitHub</a>
         </div>
       </div>
       <div class="hero-quickstart">
         <div class="terminal">
           <div class="terminal-bar">
             <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>floci-gws · :4590</span>
+            <span>gws-floci · :4590</span>
             <button type="button" class="copy-button" hidden>Copy</button>
           </div>
           <pre tabindex="0" aria-label="Shell commands"><span class="terminal-comment"># Start the Workspace emulator</span>
-<code>git clone <span class="code-string">https://github.com/__GITHUB_REPOSITORY__.git</span> floci-gws
-docker compose <span class="code-accent">-f</span> floci-gws/docker-compose.yml \
-  up <span class="code-accent">-d</span> <span class="code-accent">--build</span> <span class="code-accent">--wait</span> floci-gws
+<code>git clone <span class="code-string">https://github.com/__GITHUB_REPOSITORY__.git</span> gws-floci
+docker compose <span class="code-accent">-f</span> gws-floci/docker-compose.yml \
+  up <span class="code-accent">-d</span> <span class="code-accent">--build</span> <span class="code-accent">--wait</span> gws-floci
 curl <span class="code-accent">--fail</span> <span class="code-string">http://127.0.0.1:4590/healthz</span></code></pre>
           <span class="visually-hidden" role="status"></span>
         </div>
@@ -148,7 +148,7 @@ gh attestation verify <span class="code-string">&quot;oci://$image&quot;</span> 
                   <span>bash</span>
                   <button type="button" class="copy-button" aria-label="Copy docker compose commands" hidden>Copy</button>
                 </div>
-                <pre tabindex="0" aria-label="Docker Compose commands"><code>docker compose up <span class="code-accent">-d</span> <span class="code-accent">--build</span> <span class="code-accent">--wait</span> floci-gws
+                <pre tabindex="0" aria-label="Docker Compose commands"><code>docker compose up <span class="code-accent">-d</span> <span class="code-accent">--build</span> <span class="code-accent">--wait</span> gws-floci
 curl <span class="code-accent">--fail</span> <span class="code-string">http://127.0.0.1:4590/healthz</span></code></pre>
                 <span class="visually-hidden" role="status"></span>
               </div>
@@ -163,7 +163,7 @@ curl <span class="code-accent">--fail</span> <span class="code-string">http://12
                   <button type="button" class="copy-button" aria-label="Copy SQLite startup commands" hidden>Copy</button>
                 </div>
                 <pre tabindex="0" aria-label="SQLite startup commands"><code>docker compose <span class="code-accent">-f</span> docker-compose.yml <span class="code-accent">-f</span> docker/compose.persistence.yaml \
-  up <span class="code-accent">-d</span> <span class="code-accent">--build</span> <span class="code-accent">--wait</span> floci-gws</code></pre>
+  up <span class="code-accent">-d</span> <span class="code-accent">--build</span> <span class="code-accent">--wait</span> gws-floci</code></pre>
                 <span class="visually-hidden" role="status"></span>
               </div>
               <p><a href="https://github.com/__GITHUB_REPOSITORY__/blob/main/docs/PERSISTENCE.md">Persistence and recovery</a></p>
@@ -271,7 +271,7 @@ curl <span class="code-accent">--fail</span> <span class="code-string">http://12
     <section class="page-section alternate" id="services" aria-labelledby="services-title">
       <div class="content">
         <div data-reveal>
-          <p class="section-caption">floci-gws · GWS capabilities</p>
+          <p class="section-caption">gws-floci · GWS capabilities</p>
           <h2 id="services-title">8 GWS capabilities. All of them free.</h2>
           <p>Test Google sign-in, domain-wide delegation, and Workspace API calls against a local test organization. No live Workspace tenant required.</p>
         </div>
@@ -347,7 +347,7 @@ curl <span class="code-accent">--fail</span> <span class="code-string">http://12
     <section class="page-section" id="why" aria-labelledby="why-title">
       <div class="content">
         <div data-reveal>
-          <p class="section-caption">Why floci-gws</p>
+          <p class="section-caption">Why gws-floci</p>
           <h2 id="why-title">The Workspace clients you already use.</h2>
           <p>Point the official Google Workspace Go clients at <code>localhost:4590</code> to test your integration against a local organization.</p>
         </div>
@@ -384,7 +384,7 @@ curl <span class="code-accent">--fail</span> <span class="code-string">http://12
         <div class="closing-copy">
           <h2 id="closing-title">Workspace, without the subscription.</h2>
           <p>No Workspace subscription, no verified domain, no production credentials. Run against a local test organization in development or CI.</p>
-          <a class="primary-button" href="https://github.com/__GITHUB_REPOSITORY__">floci-gws on GitHub</a>
+          <a class="primary-button" href="https://github.com/__GITHUB_REPOSITORY__">gws-floci on GitHub</a>
           <nav class="closing-links" aria-label="Other Floci emulators">
             <span>Other emulators:</span>
             <a href="https://floci.io/aws/">AWS</a>
@@ -393,7 +393,7 @@ curl <span class="code-accent">--fail</span> <span class="code-string">http://12
             <a href="https://floci.io/oci/">OCI</a>
           </nav>
         </div>
-        <dl class="closing-facts" aria-label="floci-gws at a glance">
+        <dl class="closing-facts" aria-label="gws-floci at a glance">
           <div><dt>license</dt><dd>MIT</dd></div>
           <div><dt>production credentials</dt><dd>none</dd></div>
           <div><dt>Workspace subscription</dt><dd>none</dd></div>
@@ -404,12 +404,12 @@ curl <span class="code-accent">--fail</span> <span class="code-string">http://12
   </main>
 
   <footer class="cloud-footer">
-    <a class="brand footer-brand" href="./" aria-label="floci-gws home">
-      <img class="gws-logo" src="assets/floci-gws.svg" width="108" height="32" alt="">
+    <a class="brand footer-brand" href="./" aria-label="gws-floci home">
+      <img class="gws-logo" src="assets/gws-floci.svg" width="108" height="32" alt="">
     </a>
     <nav class="footer-links" aria-label="Floci ecosystem and project links">
       <a href="https://floci.io/">← All Products</a>
-      <a href="https://github.com/__GITHUB_REPOSITORY__" target="_blank" rel="noopener noreferrer">floci-gws on GitHub</a>
+      <a href="https://github.com/__GITHUB_REPOSITORY__" target="_blank" rel="noopener noreferrer">gws-floci on GitHub</a>
       <a href="https://floci.io/aws/">floci (AWS)</a>
       <a href="https://floci.io/az/">floci-az (Azure)</a>
       <a href="https://floci.io/gcp/">floci-gcp (GCP)</a>
@@ -417,7 +417,8 @@ curl <span class="code-accent">--fail</span> <span class="code-string">http://12
       <a href="https://github.com/floci-io/floci-cli" target="_blank" rel="noopener noreferrer">floci-cli</a>
       <a href="https://github.com/floci-io/floci-ui" target="_blank" rel="noopener noreferrer">floci-ui</a>
     </nav>
-    <p class="footer-copy"><a href="https://github.com/__GITHUB_REPOSITORY__/blob/main/LICENSE">MIT License</a> · Built with Go · <a href="https://floci.io/contact/">Contact</a></p>
+    <p class="footer-copy"><a href="https://github.com/__GITHUB_REPOSITORY__/issues">Contact</a> for help with Workspace or running the two emulators together. For Google Cloud emulation, use <a href="https://github.com/floci-io/floci-gcp/issues">floci-gcp Issues</a>.</p>
+    <p class="footer-copy"><a href="https://github.com/__GITHUB_REPOSITORY__/blob/main/LICENSE">MIT License</a> · Built with Go</p>
   </footer>
 </body>
 </html>

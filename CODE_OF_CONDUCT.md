@@ -4,7 +4,7 @@ Adapted from floci-gcp's contributor guidance and the [Contributor Covenant](htt
 
 ## Our pledge
 
-Contributors and maintainers pledge to make participation in floci-gws harassment-free for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, experience, nationality, personal appearance, race, religion, or sexual identity and orientation.
+Contributors and maintainers pledge to make participation in gws-floci harassment-free for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, experience, nationality, personal appearance, race, religion, or sexual identity and orientation.
 
 ## Standards
 

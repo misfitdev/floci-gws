@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/misfitdev/floci-gws/internal/responsefields"
+	"github.com/misfitdev/gws-floci/internal/responsefields"
 )
 
 type spreadsheetRecord struct {

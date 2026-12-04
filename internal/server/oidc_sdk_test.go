@@ -16,8 +16,8 @@ import (
 	"testing"
 
 	"github.com/coreos/go-oidc/v3/oidc"
-	emulator "github.com/misfitdev/floci-gws/internal/oidc"
-	"github.com/misfitdev/floci-gws/internal/server"
+	emulator "github.com/misfitdev/gws-floci/internal/oidc"
+	"github.com/misfitdev/gws-floci/internal/server"
 	"golang.org/x/oauth2"
 	directory "google.golang.org/api/admin/directory/v1"
 	"google.golang.org/api/option"

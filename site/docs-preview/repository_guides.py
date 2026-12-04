@@ -13,7 +13,7 @@ INLINE_LINK = re.compile(r"(\]\()([^\s)]+)(?=[\s)])")
 
 
 def on_files(files, config):
-    for asset in ("assets/affiliation.css", "assets/affiliation.js", "assets/floci-gws.svg"):
+    for asset in ("assets/affiliation.css", "assets/affiliation.js", "assets/gws-floci.svg"):
         files.append(File.generated(config, asset, abs_src_path=str(REPOSITORY / "site" / asset)))
 
     sources = {
