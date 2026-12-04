@@ -1,7 +1,7 @@
 # gws-floci
 
 <div>
-  <floci-affiliation-notice class="affiliation-notice" role="note" aria-label="Project affiliation">
+  <floci-affiliation-notice class="affiliation-notice" popover="manual" role="note" aria-label="Project affiliation">
     <strong>A friend of Floci</strong>
     <button type="button" class="affiliation-dismiss" hidden>Dismiss</button>
     <p>gws-floci is independently maintained.</p>

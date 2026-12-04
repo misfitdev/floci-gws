@@ -31,7 +31,7 @@ Match the AWS page’s Sora 500 navigation weights. Underline the active GWS ite
 - The capability cards show the protocol or a documented method and its first published release. Each links to Google's corresponding documentation. Surface the emulator's coverage and verification evidence within Docs.
 - Why is a standalone section with four benefits, thin dividers, and “Thank you, Floci!” Follow it with the shared Floci closing block, with a GitHub action, sibling emulator links, and a facts panel.
 - Explore Floci opens the thank-you receipt with three marching ASCII clouds. Keep the explicit Continue to Floci action, the direct link fallback, and the still receipt for reduced motion.
-- Keep the shared dismissible “A friend of Floci” note in the content flow near the top of the homepage and docs Home. Check that dismissal persists across both pages.
+- Keep the shared dismissible “A friend of Floci” note centered above the homepage and docs Home, with a slide-in entrance and a downward exit. Check that dismissal persists across both pages.
 - Package the homepage and docs in one GitHub Pages artifact. Use a relative Docs link and check the packaged site under the configured Pages base path.
 
 ## Upstream comparison
