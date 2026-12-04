@@ -1,7 +1,7 @@
 # gws-floci
 
-> [!NOTE]
-> **A friend of Floci.** [Floci](https://floci.io/) is an ecosystem of cloud service emulators for local development. gws-floci is an independently maintained Google Workspace emulator. It runs standalone and was designed to work with [floci-gcp](https://github.com/floci-io/floci-gcp), so applications that use both Google Workspace and Google Cloud can develop and test against both locally.
+> [!IMPORTANT]
+> [Floci](https://floci.io/) is an ecosystem of cloud service emulators for local development. gws-floci is an independently maintained Google Workspace emulator. It runs standalone and was designed to work with [floci-gcp](https://github.com/floci-io/floci-gcp), so applications that use both Google Workspace and Google Cloud can develop and test against both locally.
 
 Use gws-floci to test Workspace API calls, application sign-in, and delegated service-account access.
 
