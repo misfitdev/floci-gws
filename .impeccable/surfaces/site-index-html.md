@@ -17,7 +17,7 @@ related_targets: ["site/style.css", "site/site.js"]
 
 **Visitor path.** Identify the local endpoint and select Get started or jump directly to a section. Follow the cloud page order of Quick Start, Examples, Capabilities, and Why, with the shared cloud-page section captions above each heading. Examples uses the integrated dark code tabs from the Azure page. Capabilities presents Google sign-in, domain-wide delegation, and six API surfaces in cloud-style cards. Keep release and license links available.
 
-**First viewport.** Use Floci’s shared header with GWS active between GCP and OCI, including the desktop link groups, theme toggle, and mobile hamburger. Add the cloud subpage’s inline anchor bar for Quick Start, Examples, Capabilities, and Why. Use the two-line heading “GWS on” and “localhost:4590.” Put the copyable Docker Compose quickstart at the top right on desktop and below the hero actions on mobile.
+**First viewport.** Use the gws-floci Home link as the active item in the shared header, including the desktop link groups, theme toggle, and mobile hamburger. Add the cloud subpage’s inline anchor bar for Quick Start, Examples, Capabilities, and Why. Use the two-line heading “GWS on” and “localhost:4590.” Put the copyable Docker Compose quickstart at the top right on desktop and below the hero actions on mobile.
 
 Match the AWS page’s Sora 500 navigation weights. Underline the active GWS item and place a right-aligned Docs link in the section bar. Use purple for the port and GWS accents, with the shared Floci indigo reserved for the primary button.
 
