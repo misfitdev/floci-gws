@@ -1,0 +1,20 @@
+name: Solo review
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: solo-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  approval:
+    name: Maintainer approval
+    runs-on: ubuntu-latest
+    environment: solo-review
+    steps:
+      - name: Record approval
+        run: echo "Maintainer approved this revision."
