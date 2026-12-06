@@ -3,15 +3,16 @@ name: Solo review
 on:
   pull_request:
     branches: [main]
+    types: [opened, reopened, synchronize, edited]
 
 permissions: {}
 
-concurrency:
-  group: solo-review-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
   approval:
+    if: github.event.action != 'edited' || github.event.changes.base.ref.from != ''
+    concurrency:
+      group: solo-review-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     name: Maintainer approval
     runs-on: ubuntu-latest
     environment: solo-review
